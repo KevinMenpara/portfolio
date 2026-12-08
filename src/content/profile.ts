@@ -312,17 +312,22 @@ export const allProjects: Project[] = [
     title: "Placebook",
     year: "2024",
     summary: "A MERN app for sharing photos and locations of places you love: my first end-to-end JavaScript project.",
-    stack: ["MongoDB", "Express", "React", "Node.js", "Firebase Hosting"],
+    stack: ["MongoDB", "Express", "React", "Node.js", "Leaflet", "OpenStreetMap"],
     image: placebook,
-    // Re-add `live` once the Render deploy is up (see Placebook-public/render.yaml).
+    live: "https://kmenpara-placebook.onrender.com/",
     source: "https://github.com/KevinMenpara/Placebook-public",
+    demo: {
+      email: "demo@placebook.test",
+      password: "DemoPlace2026",
+      note: "Hosted on Render's free tier: the first visit can take up to a minute to wake the app.",
+    },
     // ASSUMED: if Placebook started from a course, add a line saying what you built beyond it.
     problem: "Travel recommendations get lost in chat threads. Placebook gives each place a page with a photo, an address and a map.",
     approach: [
       "React front end with sign-up, login and per-user collections of places.",
       "Express and Node.js API with JWT authentication, image uploads and MongoDB storage.",
-      "Addresses are turned into map coordinates with the Google Geocoding API, so every place shows where it is.",
-      "Front end deployed on Firebase Hosting, with preview deploys on pull requests.",
+      "Addresses are turned into coordinates with OpenStreetMap's Nominatim, and each place is shown on a Leaflet map, with no API keys or billing.",
+      "Deployed on Render as an API service and a static front end, with a seeded demo account.",
     ],
     outcome: "A complete full-stack JavaScript app, from authentication and file uploads to deployment.",
   },
