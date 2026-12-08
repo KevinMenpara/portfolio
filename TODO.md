@@ -23,34 +23,37 @@ matching item. Those pairs share a letter (A, B, C…).
 
 ## Kevin's list
 
-### Merge Claude's pull requests
-- [ ] **Security fixes:** [Green-lens#1](https://github.com/KevinMenpara/Green-lens/pull/1), [Placebook#21](https://github.com/KevinMenpara/Placebook/pull/21), [Student-Registration-System#3](https://github.com/KevinMenpara/Student-Registration-System/pull/3), [PaymentGateway#8](https://github.com/KevinMenpara/PaymentGateway/pull/8), [Learning-Log#9](https://github.com/KevinMenpara/Learning-Log/pull/9). They stop new exposure, but the old values stay in git history, so the rotations below are still required.
-- [ ] **Git & GitHub Path:** merge [git-github-learning#1](https://github.com/KevinMenpara/git-github-learning/pull/1), make the repo **public**, and set Settings → Pages → Source to **GitHub Actions**. Once the site is live, set `hidden: false` on `git-path` in `profile.ts` (or ask Claude).
+### Done
+- [x] Pages source set to GitHub Actions.
+- [x] Security PRs merged (Green-lens, Placebook, SRS, PaymentGateway, Learning-Log); GitHub token in `PAT.txt` revoked; old Google Maps keys deleted.
+- [x] SRS deployed on Render: https://kmenpara-srs.onrender.com (demo: `student@demo.test` / `DemoStudent2026`).
+- [x] Placebook switched to OpenStreetMap (no Google keys needed).
 
-### Security (do these today)
-- [ ] **Green-lens (public):** ask your teammate to change their MongoDB Atlas password, and replace the QR Code Generator API token. Both are in public history.
-- [ ] **Placebook (private):** change the MongoDB Atlas password, the JWT secret and the Google API key; all three were committed. The Google key is also in Placebook-public's history, so restrict or replace it in Google Cloud.
-- [ ] **Student-Registration-System (public):** if the 4 accounts in the old committed database are real people, have them change their passwords. Set a new `SECRET_KEY` wherever it's deployed.
-- [ ] **PaymentGateway and Learning-Log (public):** set a new `SECRET_KEY` (and for PaymentGateway, the other variables in `.env.example`) wherever they're deployed.
+### Finish what's in flight
+- [ ] **Placebook on Render:** reset the Atlas password for user `KevinMenpara`, allow Render's outbound IPs (or `0.0.0.0/0`) in Atlas Network Access, then deploy via https://render.com/deploy?repo=https://github.com/KevinMenpara/Placebook-public with `MONGO_URI`. Send Claude the URL to re-add the live link.
+- [ ] **Merge [Placebook#23](https://github.com/KevinMenpara/Placebook/pull/23)** (ignores token files).
+- [ ] **Git & GitHub Path:** make the repo **public**, set Settings → Pages → Source to **GitHub Actions**, re-run the deploy, then ask Claude to unhide `git-path`.
 
-### Do these first
-- [x] **Change the Pages source.** Settings → Pages → Source: **GitHub Actions**. Until then, two deploys race on every push.
-- [ ] **Replace every `ASSUMED` line** in `src/content/profile.ts`. Start with the "Now" chapter (your current role), then project years, case studies and services.
-- [ ] **Check your live apps open:** srs.kmmenpara.xyz, placebook.kmmenpara.xyz, paymentapi.kmmenpara.xyz/api/v1/. Fix them, or remove the `live` link from any that are down. The weekly link check will also report them.
+### Credentials still to rotate (old values remain in git history)
+- [ ] **Green-lens:** teammate's MongoDB Atlas password; QR Code Generator API token.
+- [ ] **Placebook:** JWT secret (Render generates a new one automatically on deploy).
+- [ ] **SRS:** if the 4 accounts in the old committed database were real people, have them change their passwords.
+- [ ] **PaymentGateway, Learning-Log:** new `SECRET_KEY` wherever they're deployed (if anywhere).
 
-### Unlocks Claude's work
-- [ ] **A: Add your résumé PDF** as `public/resume.pdf`. The download button appears automatically. (Until then, visitors can use "Print or save as PDF" on the résumé page, which gives a clean one-page copy.)
-- [ ] **B: Create a form endpoint.** Sign up at formspree.io (free), create a form, and paste its URL into `contactEndpoint` in `profile.ts`.
-- [ ] **C: Turn on analytics.** Sign up at goatcounter.com (free), pick a code (e.g. `kmenpara`), and set `analytics.goatcounter` to that code.
-- [ ] **D: Get one or two testimonials.** Ask your Improwised and Rovren leads for two or three sentences you can quote, with their name and role. Add them to `testimonials`.
-- [ ] **E: Review the error-resolving system deep dive.** Correct the diagram and fill in the `ASSUMED` parts: what triggered the system, where the answers went, and one thing that failed and what you changed.
-- [ ] **F: Write your first note.** 400–800 words on something you learned building the error-resolving system or PayMe. Send Claude the text, or add it as a Markdown file.
-- [x] **G: Decide which projects to keep.** Done: see the repo review.
-- [ ] **Confirm GeoPanap.** Was it Rovren client work, and in 2023? Correct the `ASSUMED` lines in its entry.
-- [ ] **PayMe:** hash passwords with Django's hasher (not AES encryption) and check ownership before serving receipt PDFs. Then set `hidden: false` and rewrite its case study. Or leave it hidden.
-- [ ] **Ask Rovren** whether you can show the RITAAwards demo video and screenshots.
+### Content (biggest impact on the portfolio)
+- [ ] **Replace every `ASSUMED` line** in `src/content/profile.ts`, starting with the "Now" chapter.
+- [ ] **Confirm GeoPanap** was Rovren client work from 2023.
+- [ ] **Review the error-resolving system deep dive** (the last diagram step is a guess).
+- [ ] **Testimonials** from your Improwised and Rovren leads.
+- [ ] **Ask Rovren** about showing the RITAAwards demo video.
+- [ ] **First note** (400–800 words), e.g. on the error-resolving system.
+
+### Accounts that switch on built features
+- [ ] **Résumé PDF** as `public/resume.pdf` (download button appears).
+- [ ] **Formspree** endpoint → `contactEndpoint` (contact form sends directly).
+- [ ] **GoatCounter** code → `analytics.goatcounter` (analytics on).
 
 ### Bigger moves
-- [ ] **Custom domain.** Renew kmmenpara.xyz, add a CNAME record pointing to `kevinmenpara.github.io`, then set it under Settings → Pages → Custom domain. No code changes are needed.
-- [ ] **Build one product of your own** (for VCs and startups). A small tool spun off from your error-resolving system idea would fit. Track its users and add it as a chapter.
-- [ ] **Build in public.** Pin your best repos on GitHub, write good READMEs, and post progress on LinkedIn.
+- [ ] **Custom domain** (renew kmmenpara.xyz, CNAME to `kevinmenpara.github.io`, set in Pages settings).
+- [ ] **PayMe:** fix password hashing and receipt access, or leave it hidden.
+- [ ] **Build one product of your own** and build in public.
