@@ -17,15 +17,21 @@ matching item. Those pairs share a letter (A, B, C…).
 - [x] **Safer placeholder text.** The "Now" chapter no longer claims a job you may not have. It holds neutral wording until you replace it.
 - [ ] **Notes on the site (F).** Write posts as Markdown files in the repo. Builds after your first post exists.
 - [x] **Project line-up from the repo review (G).** Removed the "Version Control System" (the repo is a file organiser) and Learning Log. SRS is now described as a team course project where you owned deployment, Placebook's write-up is factual, and PayMe is hidden until its security fixes land. Added a GeoPanap case study.
-- [ ] **Rewrite the GitHub profile README.** Drafted on a branch in the KevinMenpara repo, waiting for you to merge.
+- [x] **Rewrite the GitHub profile README.** Merged and live.
+- [x] **Remove secrets from five repos.** Pull requests open for Green-lens, Placebook, Student-Registration-System, PaymentGateway and Learning-Log: secrets moved to environment variables, `.env` and the SQLite database untracked, `.env.example` added, DEBUG off by default.
+- [x] **Turn git-github-learning into a product.** Every topic has its own page, two crashing topics are fixed, and it deploys to GitHub Pages. Added to the portfolio (2025 chapter), hidden until the site is live.
 
 ## Kevin's list
 
+### Merge Claude's pull requests
+- [ ] **Security fixes:** [Green-lens#1](https://github.com/KevinMenpara/Green-lens/pull/1), [Placebook#21](https://github.com/KevinMenpara/Placebook/pull/21), [Student-Registration-System#3](https://github.com/KevinMenpara/Student-Registration-System/pull/3), [PaymentGateway#8](https://github.com/KevinMenpara/PaymentGateway/pull/8), [Learning-Log#9](https://github.com/KevinMenpara/Learning-Log/pull/9). They stop new exposure, but the old values stay in git history, so the rotations below are still required.
+- [ ] **Git & GitHub Path:** merge [git-github-learning#1](https://github.com/KevinMenpara/git-github-learning/pull/1), make the repo **public**, and set Settings → Pages → Source to **GitHub Actions**. Once the site is live, set `hidden: false` on `git-path` in `profile.ts` (or ask Claude).
+
 ### Security (do these today)
-- [ ] **Green-lens (public):** `index.js` line 12 contains a teammate's MongoDB Atlas password. Ask them to change it, then delete the line.
-- [ ] **Placebook (private):** `backend/.env` contains your MongoDB Atlas password. Change it in Atlas and remove the file from the repo.
-- [ ] **Student-Registration-System (public):** delete the committed `SRS/db.sqlite3` (4 user accounts with password hashes) and move the Django secret key to an environment variable.
-- [ ] **PaymentGateway and Learning-Log (public):** move the hardcoded Django secret keys to environment variables. Generate new keys for anything deployed.
+- [ ] **Green-lens (public):** ask your teammate to change their MongoDB Atlas password, and replace the QR Code Generator API token. Both are in public history.
+- [ ] **Placebook (private):** change the MongoDB Atlas password, the JWT secret and the Google API key; all three were committed. The Google key is also in Placebook-public's history, so restrict or replace it in Google Cloud.
+- [ ] **Student-Registration-System (public):** if the 4 accounts in the old committed database are real people, have them change their passwords. Set a new `SECRET_KEY` wherever it's deployed.
+- [ ] **PaymentGateway and Learning-Log (public):** set a new `SECRET_KEY` (and for PaymentGateway, the other variables in `.env.example`) wherever they're deployed.
 
 ### Do these first
 - [x] **Change the Pages source.** Settings → Pages → Source: **GitHub Actions**. Until then, two deploys race on every push.
@@ -33,7 +39,7 @@ matching item. Those pairs share a letter (A, B, C…).
 - [ ] **Check your live apps open:** srs.kmmenpara.xyz, placebook.kmmenpara.xyz, paymentapi.kmmenpara.xyz/api/v1/. Fix them, or remove the `live` link from any that are down. The weekly link check will also report them.
 
 ### Unlocks Claude's work
-- [ ] **A: Add your résumé PDF** as `public/resume.pdf`. The download button appears automatically. (Until then, visitors can use "Print or save as PDF" on the résumé page, which gives a clean 2-page copy.)
+- [ ] **A: Add your résumé PDF** as `public/resume.pdf`. The download button appears automatically. (Until then, visitors can use "Print or save as PDF" on the résumé page, which gives a clean one-page copy.)
 - [ ] **B: Create a form endpoint.** Sign up at formspree.io (free), create a form, and paste its URL into `contactEndpoint` in `profile.ts`.
 - [ ] **C: Turn on analytics.** Sign up at goatcounter.com (free), pick a code (e.g. `kmenpara`), and set `analytics.goatcounter` to that code.
 - [ ] **D: Get one or two testimonials.** Ask your Improwised and Rovren leads for two or three sentences you can quote, with their name and role. Add them to `testimonials`.

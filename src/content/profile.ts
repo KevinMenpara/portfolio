@@ -174,6 +174,7 @@ export const journey: Chapter[] = [
     story:
       "Graduated with a B.Tech in Information & Technology, first class with distinction, with two internships and a set of shipped projects behind me.",
     changes: [{ kind: "added", text: "B.Tech, first class with distinction" }],
+    projects: ["git-path"],
   },
   {
     id: "now",
@@ -315,6 +316,27 @@ export const allProjects: Project[] = [
       "Front end deployed on Firebase Hosting, with preview deploys on pull requests.",
     ],
     outcome: "A complete full-stack JavaScript app, from authentication and file uploads to deployment.",
+  },
+  {
+    slug: "git-path",
+    kind: "personal",
+    // Hidden until the repo is public and the site is live: then set hidden to false.
+    hidden: true,
+    color: "violet",
+    title: "Git & GitHub Path",
+    year: "2025",
+    summary: "A free, step-by-step guide to Git and GitHub: 48 topics in 16 phases, from first commit to internals.",
+    stack: ["Next.js", "React", "Tailwind CSS", "GitHub Pages"],
+    live: "https://kevinmenpara.github.io/git-github-learning/",
+    source: "https://github.com/KevinMenpara/git-github-learning",
+    problem:
+      "Most Git tutorials stop at add, commit and push, and the advanced material is scattered across man pages and blog posts. Learners need one path that goes from the basics to rebasing, bisect, Actions and Git internals.",
+    approach: [
+      "Wrote 48 topics in 16 phases, each with explanations, diagrams and commands you can copy.",
+      "Built it with Next.js as a static site: every topic has its own page, title and previous/next links, so any topic can be linked to and found in search.",
+      "Deployed it to GitHub Pages with a pinned GitHub Actions workflow.",
+    ],
+    outcome: "A complete, free Git and GitHub curriculum anyone can follow from start to finish, or link to one topic at a time.",
   },
   {
     slug: "payme",
