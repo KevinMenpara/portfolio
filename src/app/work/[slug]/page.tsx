@@ -79,6 +79,17 @@ export default async function CaseStudy({ params }: Params) {
             )}
           </dl>
 
+          {p.demo && p.live && (
+            <div className="mt-8 max-w-xl rounded-2xl border border-rule bg-lift p-5">
+              <p className="font-semibold">Try the demo</p>
+              <p className="mt-1 text-muted">
+                Log in with <span className="select-all font-mono text-[15px] text-ink">{p.demo.email}</span> and password{" "}
+                <span className="select-all font-mono text-[15px] text-ink">{p.demo.password}</span>.
+              </p>
+              {p.demo.note && <p className="mt-2 text-[15px] text-muted">{p.demo.note}</p>}
+            </div>
+          )}
+
           <div className="mt-8 flex flex-wrap gap-3">
             {p.live && (
               <a href={p.live} {...ext} className="rounded-full bg-ink px-6 py-3 font-semibold text-paper hover:opacity-85">
