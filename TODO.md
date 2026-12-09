@@ -27,11 +27,10 @@ matching item. Those pairs share a letter (A, B, C…).
 - [x] Pages source set to GitHub Actions.
 - [x] Security PRs merged (Green-lens, Placebook, SRS, PaymentGateway, Learning-Log); GitHub token in `PAT.txt` revoked; old Google Maps keys deleted.
 - [x] SRS deployed on Render: https://kmenpara-srs.onrender.com (demo: `student@demo.test` / `DemoStudent2026`).
-- [x] Placebook switched to OpenStreetMap (no Google keys needed).
+- [x] Placebook on OpenStreetMap and deployed on Render: https://kmenpara-placebook.onrender.com (demo: `demo@placebook.test` / `DemoPlace2026`).
+- [x] Placebook#23 merged (token files ignored).
 
 ### Finish what's in flight
-- [ ] **Placebook on Render:** reset the Atlas password for user `KevinMenpara`, allow Render's outbound IPs (or `0.0.0.0/0`) in Atlas Network Access, then deploy via https://render.com/deploy?repo=https://github.com/KevinMenpara/Placebook-public with `MONGO_URI`. Send Claude the URL to re-add the live link.
-- [ ] **Merge [Placebook#23](https://github.com/KevinMenpara/Placebook/pull/23)** (ignores token files).
 - [ ] **Git & GitHub Path:** make the repo **public**, set Settings → Pages → Source to **GitHub Actions**, re-run the deploy, then ask Claude to unhide `git-path`.
 
 ### Credentials still to rotate (old values remain in git history)
