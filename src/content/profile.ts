@@ -187,8 +187,8 @@ export const journey: Chapter[] = [
     summary: "Focused on backend, infrastructure and LLM tooling, and open to new work.", // ASSUMED
     // ASSUMED: replace with your current role, company and focus.
     story:
-      "After graduating I've kept building on what the internships taught me: backend systems, infrastructure, and using LLMs to make operations calmer. I'm open to full-time roles, freelance projects and conversations with early-stage teams.",
-    changes: [],
+      "After graduating I've kept building on what the internships taught me: backend systems, infrastructure, and using LLMs to make operations calmer. I'm now building OCOS (Operational Cognition OS), which turns how a team says work should happen into a workflow that runs, keeps people on time, and explains what is going on. I'm open to full-time roles, freelance projects and conversations with early-stage teams.",
+    changes: [{ kind: "added", text: "Building OCOS: design, run and improve how your organization works" }],
   },
 ];
 
