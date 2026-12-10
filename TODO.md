@@ -13,7 +13,7 @@ What Claude has built, and what only Kevin can do. Last updated 10 Dec 2026.
 - [x] **PayMe security fix** ([PaymentGateway#9](https://github.com/KevinMenpara/PaymentGateway/pull/9)): hashed passwords, private receipts, hashed one-time codes with limits, 10 tests. PayMe is back on the portfolio with an honest case study.
 - [x] **Structured data** for search engines: a ProfilePage with your Person details on the home page, and each case study described as a project with author, stack and links.
 - [x] **Automated checks** on every push and PR: type check, build, a smoke test of every page on desktop and phone (errors, broken links, sideways scroll, scripts running), and Lighthouse minimums (performance 85, accessibility 95, best practices 90, SEO 95). Fixing what it found raised the home page to 98 performance and 100 accessibility.
-- [ ] **Notes:** Markdown posts in `content/notes/` get their own pages; the section appears with the first post.
+- [x] **Notes:** Markdown files in `content/notes/` get their own pages, a Notes index, a header link, a "Like to read?" route and sitemap entries, all appearing with the first published note. See `content/notes/README.md` for the format.
 - [ ] **Designed 404 page.**
 
 ## Kevin's list
@@ -35,7 +35,7 @@ What Claude has built, and what only Kevin can do. Last updated 10 Dec 2026.
 - [ ] **Replace the `ASSUMED` lines** in `src/content/profile.ts`, starting with the "Now" chapter's role and availability.
 - [ ] **Confirm GeoPanap** was Rovren client work from 2023, and **review the error-resolving system diagram** (the last step is a guess).
 - [ ] **Testimonials** from your Improwised and Rovren leads; **ask Rovren** about showing the RITAAwards demo video.
-- [ ] **First note** (400–800 words), e.g. on the error-resolving system or on building OCOS.
+- [ ] **First note** (400–800 words), e.g. on the error-resolving system or on building OCOS. Add it as `content/notes/<name>.md` (format in `content/notes/README.md`) or send Claude the text.
 
 ### Accounts that switch on built features
 - [ ] **Résumé PDF** as `public/resume.pdf` (download button appears).

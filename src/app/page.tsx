@@ -5,6 +5,7 @@ import { Journey } from "@/components/Journey";
 import { JourneyOverview } from "@/components/JourneyOverview";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getNotes } from "@/lib/notes";
 import { journey, notes, personSchema, profile, projects, services, siteUrl, skills, testimonials } from "@/content/profile";
 import { branch } from "@/lib/branch";
 
@@ -25,7 +26,7 @@ export default function Home() {
           hasPart: projects.map((p) => ({ "@type": "CreativeWork", name: p.title, url: `${siteUrl}/work/${p.slug}/` })),
         }}
       />
-      <SiteHeader name={profile.name} />
+      <SiteHeader name={profile.name} showNotes={getNotes().length > 0} />
       <main>
         <Hero />
 
@@ -154,6 +155,7 @@ function Testimonials() {
 }
 
 function WhereNext() {
+  const siteNotes = getNotes();
   const apps = projects.filter((p) => p.live);
   const rows = [
     {
@@ -192,18 +194,28 @@ function WhereNext() {
         </>
       ),
     },
-    ...(notes.length
+    ...(siteNotes.length + notes.length
       ? [
           {
             q: "Like to read?",
-            a: `${notes.length} note${notes.length === 1 ? "" : "s"} on what I'm building and learning.`,
+            a: `${siteNotes.length + notes.length} note${siteNotes.length + notes.length === 1 ? "" : "s"} on what I'm building and learning.`,
             actions: (
               <>
-                {notes.slice(0, 3).map((n) => (
+                {siteNotes.slice(0, 3).map((n) => (
+                  <Link key={n.slug} href={`/notes/${n.slug}/`} className={pillLine}>
+                    {n.title}
+                  </Link>
+                ))}
+                {notes.slice(0, Math.max(0, 3 - siteNotes.length)).map((n) => (
                   <a key={n.href} href={n.href} {...ext} className={pillLine}>
                     {n.title}
                   </a>
                 ))}
+                {siteNotes.length > 0 && (
+                  <Link href="/notes/" className="self-center px-2 font-semibold underline underline-offset-4">
+                    All notes
+                  </Link>
+                )}
               </>
             ),
           },

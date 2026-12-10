@@ -26,6 +26,7 @@ Project screenshots go in `src/assets/projects/` (WebP, ~1200px wide) and are im
 | `resumePdf` | Résumé PDF in `public/`. The download button appears once the file exists. |
 | `showPhone` | Show or hide the phone number. |
 | `testimonials`, `notes` | Their sections appear once they have entries. |
+| `content/notes/*.md` | On-site notes with their own pages; see `content/notes/README.md`. |
 
 See `TODO.md` for what's left.
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getNotes } from "@/lib/notes";
 import { GitHubIcon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { journey, personSchema, profile, projectBySlug, projects, siteUrl } from "@/content/profile";
@@ -53,7 +54,7 @@ export default async function CaseStudy({ params }: Params) {
           isPartOf: { "@type": "ProfilePage", url: `${siteUrl}/`, mainEntity: personSchema() },
         }}
       />
-      <SiteHeader name={profile.name} onHome={false} />
+      <SiteHeader name={profile.name} onHome={false} showNotes={getNotes().length > 0} />
       <main className="mx-auto max-w-6xl px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
         <Link href="/#work" className={`text-muted ${link}`}>
           All projects

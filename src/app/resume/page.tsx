@@ -5,6 +5,7 @@ import Link from "next/link";
 import { PrintButton } from "@/components/PrintButton";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getNotes } from "@/lib/notes";
 import { education, journey, profile, projects, skills } from "@/content/profile";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default function Resume() {
   return (
     <>
       <div className="print:hidden">
-        <SiteHeader name={profile.name} onHome={false} />
+        <SiteHeader name={profile.name} onHome={false} showNotes={getNotes().length > 0} />
       </div>
       <main className="mx-auto max-w-4xl px-5 pb-24 pt-28 sm:px-8 sm:pt-36 print:max-w-none print:p-0">
         <div className="flex flex-wrap items-center gap-3 print:hidden">

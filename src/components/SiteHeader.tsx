@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 import { CloseIcon, MenuIcon } from "./icons";
 
-type Props = { name: string; onHome?: boolean };
+type Props = { name: string; onHome?: boolean; showNotes?: boolean };
 
-export function SiteHeader({ name, onHome = true }: Props) {
+export function SiteHeader({ name, onHome = true, showNotes = false }: Props) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -23,6 +23,7 @@ export function SiteHeader({ name, onHome = true }: Props) {
   const links = [
     { href: `${base}#journey`, label: "Journey" },
     { href: `${base}#work`, label: "Projects" },
+    ...(showNotes ? [{ href: "/notes/", label: "Notes" }] : []),
     { href: `${base}#contact`, label: "Contact" },
   ];
 
