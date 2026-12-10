@@ -163,7 +163,7 @@ export const journey: Chapter[] = [
     ],
     metric: { value: "34%", label: "faster infrastructure error resolution" },
     caseStudies: ["ers"],
-    projects: ["placebook"],
+    projects: ["placebook", "payme"],
   },
   {
     id: "graduate",
@@ -355,19 +355,25 @@ export const allProjects: Project[] = [
   {
     slug: "payme",
     kind: "personal",
-    // Hidden until fixed: passwords must be hashed (not encrypted) and receipt downloads need an ownership check.
-    hidden: true,
     color: "amber",
     title: "PayMe",
     year: "2024",
-    summary: "Sign-up with email two-factor verification and PDF receipts, in Django.",
-    stack: ["Python", "Django"],
+    summary: "Django sign-up and login with email two-factor verification and PDF receipts, later hardened in a full security review.",
+    stack: ["Python", "Django", "ReportLab"],
     image: payme,
     source: "https://github.com/KevinMenpara/PaymentGateway",
-    problem: "Draft: describe the problem PayMe solves once the security fixes are in.",
-    approach: ["Email two-factor verification on sign-up and login.", "PDF receipts generated with ReportLab."],
-    outcome: "Draft.",
+    problem:
+      "A payment flow needs a trustworthy account layer first: people sign up, prove they own their email, and get a receipt for what they registered. Getting that layer secure matters more than any feature on top of it.",
+    approach: [
+      "Built sign-up and login in Django with a 6-digit code emailed for every sign-in, and a PDF receipt generated with ReportLab for each registration.",
+      "Reviewed it later as a security exercise and fixed what I found: passwords now use Django's salted PBKDF2 hashing instead of reversible encryption, with old accounts upgraded on their next login.",
+      "Receipts are stored privately under unguessable names and served only to their owner; one-time codes are stored only as hashes, expire after 5 minutes and allow 5 attempts.",
+      "Login no longer reveals which emails are registered, and every fix is covered by automated tests.",
+    ],
+    outcome:
+      "A small account and receipt service with two-factor sign-in, and a documented before-and-after of finding and fixing real security flaws in my own code.",
   },
+
 ];
 
 /** Only the projects shown on the site. */
