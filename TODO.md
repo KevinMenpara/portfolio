@@ -12,7 +12,7 @@ What Claude has built, and what only Kevin can do. Last updated 10 Dec 2026.
 - [x] Git & GitHub Path turned into a product (one page per topic, GitHub Pages deploy). Hidden on the portfolio until it's live.
 - [x] **PayMe security fix** ([PaymentGateway#9](https://github.com/KevinMenpara/PaymentGateway/pull/9)): hashed passwords, private receipts, hashed one-time codes with limits, 10 tests. PayMe is back on the portfolio with an honest case study.
 - [x] **Structured data** for search engines: a ProfilePage with your Person details on the home page, and each case study described as a project with author, stack and links.
-- [ ] **Automated checks** on every push: smoke tests for every page, Lighthouse scores.
+- [x] **Automated checks** on every push and PR: type check, build, a smoke test of every page on desktop and phone (errors, broken links, sideways scroll, scripts running), and Lighthouse minimums (performance 85, accessibility 95, best practices 90, SEO 95). Fixing what it found raised the home page to 98 performance and 100 accessibility.
 - [ ] **Notes:** Markdown posts in `content/notes/` get their own pages; the section appears with the first post.
 - [ ] **Designed 404 page.**
 

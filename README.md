@@ -36,6 +36,7 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build      # static site in ./out
 npm run typecheck
+npm run test:smoke  # after npm run build: checks every page in ./out
 ```
 
 ## Structure
@@ -53,6 +54,8 @@ src/
 ```
 
 ## Deployment
+
+`.github/workflows/checks.yml` runs on every push and pull request: type check, build, a smoke test of every page (`tests/smoke.mjs`) and Lighthouse minimums (`lighthouserc.json`).
 
 `.github/workflows/links.yml` checks every link on the site weekly.
 

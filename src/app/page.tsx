@@ -103,7 +103,7 @@ function Projects() {
                     </span>
                     <span className="mt-1 block text-2xl font-semibold tracking-tight group-hover:underline">{p.title}</span>
                     <span className="mt-2 block text-muted">{p.summary}</span>
-                    <span className="mt-3 block text-[15px] text-muted/80">{p.stack.join(", ")}</span>
+                    <span className="mt-3 block text-[15px] text-muted">{p.stack.join(", ")}</span>
                   </span>
                 </Link>
               </li>
