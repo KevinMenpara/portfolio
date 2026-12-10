@@ -430,4 +430,21 @@ export const skills = {
 /** Where the site is published; used for sitemap and social previews. */
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://kevinmenpara.github.io/portfolio").replace(/\/$/, "");
 
+/** schema.org Person for structured data (no phone number). */
+export function personSchema() {
+  return {
+    "@type": "Person",
+    "@id": `${siteUrl}/#person`,
+    name: profile.name,
+    jobTitle: profile.role,
+    description: profile.promise,
+    url: `${siteUrl}/`,
+    image: `${siteUrl}/og.png`,
+    address: { "@type": "PostalAddress", addressLocality: "Rajkot", addressRegion: "Gujarat", addressCountry: "IN" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "DA-IICT" },
+    knowsAbout: Object.values(skills).flat(),
+    sameAs: [profile.socials.github, profile.socials.linkedin],
+  };
+}
+
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);

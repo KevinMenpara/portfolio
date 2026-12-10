@@ -11,7 +11,7 @@ What Claude has built, and what only Kevin can do. Last updated 10 Dec 2026.
 - [x] SRS and Placebook deployable on Render with demo accounts; Placebook moved to OpenStreetMap (no Google keys).
 - [x] Git & GitHub Path turned into a product (one page per topic, GitHub Pages deploy). Hidden on the portfolio until it's live.
 - [x] **PayMe security fix** ([PaymentGateway#9](https://github.com/KevinMenpara/PaymentGateway/pull/9)): hashed passwords, private receipts, hashed one-time codes with limits, 10 tests. PayMe is back on the portfolio with an honest case study.
-- [ ] **Structured data** for search engines (person, site and projects).
+- [x] **Structured data** for search engines: a ProfilePage with your Person details on the home page, and each case study described as a project with author, stack and links.
 - [ ] **Automated checks** on every push: smoke tests for every page, Lighthouse scores.
 - [ ] **Notes:** Markdown posts in `content/notes/` get their own pages; the section appears with the first post.
 - [ ] **Designed 404 page.**

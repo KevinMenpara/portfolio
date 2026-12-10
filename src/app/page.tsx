@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
+import { JsonLd } from "@/components/JsonLd";
 import { Journey } from "@/components/Journey";
 import { JourneyOverview } from "@/components/JourneyOverview";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { journey, notes, profile, projects, services, skills, testimonials } from "@/content/profile";
+import { journey, notes, personSchema, profile, projects, services, siteUrl, skills, testimonials } from "@/content/profile";
 import { branch } from "@/lib/branch";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -15,6 +16,15 @@ const pillLine = "rounded-full border border-ink/25 px-6 py-3 font-semibold tran
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@type": "ProfilePage",
+          url: `${siteUrl}/`,
+          name: `${profile.name}, ${profile.role.toLowerCase()}`,
+          mainEntity: personSchema(),
+          hasPart: projects.map((p) => ({ "@type": "CreativeWork", name: p.title, url: `${siteUrl}/work/${p.slug}/` })),
+        }}
+      />
       <SiteHeader name={profile.name} />
       <main>
         <Hero />
