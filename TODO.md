@@ -14,7 +14,7 @@ What Claude has built, and what only Kevin can do. Last updated 10 Dec 2026.
 - [x] **Structured data** for search engines: a ProfilePage with your Person details on the home page, and each case study described as a project with author, stack and links.
 - [x] **Automated checks** on every push and PR: type check, build, a smoke test of every page on desktop and phone (errors, broken links, sideways scroll, scripts running), and Lighthouse minimums (performance 85, accessibility 95, best practices 90, SEO 95). Fixing what it found raised the home page to 98 performance and 100 accessibility.
 - [x] **Notes:** Markdown files in `content/notes/` get their own pages, a Notes index, a header link, a "Like to read?" route and sitemap entries, all appearing with the first published note. See `content/notes/README.md` for the format.
-- [ ] **Designed 404 page.**
+- [x] **Designed 404 page** in the git style ("This page isn't on any branch"), showing the address the visitor tried and links back.
 
 ## Kevin's list
 
