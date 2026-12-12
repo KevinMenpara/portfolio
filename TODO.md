@@ -15,6 +15,7 @@ What Claude has built, and what only Kevin can do. Last updated 10 Dec 2026.
 - [x] **Automated checks** on every push and PR: type check, build, a smoke test of every page on desktop and phone (errors, broken links, sideways scroll, scripts running), and Lighthouse minimums on the median of 3 runs (accessibility 95, best practices 90, SEO 95; performance 65 as a regression guard, since shared CI machines score lower than real devices). Fixing what it found raised the home page to 98 performance and 100 accessibility.
 - [x] **Notes:** Markdown files in `content/notes/` get their own pages, a Notes index, a header link, a "Like to read?" route and sitemap entries, all appearing with the first published note. See `content/notes/README.md` for the format.
 - [x] **Designed 404 page** in the git style ("This page isn't on any branch"), showing the address the visitor tried and links back.
+- [x] **Résumé PDF generated on every deploy** from the résumé page (one A4 page), so "Download PDF" always matches the site. A PDF you put in `public/resume.pdf` takes priority.
 
 ## Kevin's list
 
@@ -38,7 +39,6 @@ What Claude has built, and what only Kevin can do. Last updated 10 Dec 2026.
 - [ ] **First note** (400–800 words), e.g. on the error-resolving system or on building OCOS. Add it as `content/notes/<name>.md` (format in `content/notes/README.md`) or send Claude the text.
 
 ### Accounts that switch on built features
-- [ ] **Résumé PDF** as `public/resume.pdf` (download button appears).
 - [ ] **Formspree** endpoint → `contactEndpoint` (contact form sends directly).
 - [ ] **GoatCounter** code → `analytics.goatcounter` (analytics on).
 
