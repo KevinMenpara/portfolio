@@ -20,7 +20,14 @@ type Params = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = projectBySlug((await params).slug);
-  return p ? { title: p.title, description: p.summary } : {};
+  if (!p) return {};
+  const image = { url: `work/${p.slug}/og.png`, width: 1200, height: 630, alt: p.title };
+  return {
+    title: p.title,
+    description: p.summary,
+    openGraph: { title: p.title, description: p.summary, type: "article", images: [image] },
+    twitter: { card: "summary_large_image", title: p.title, description: p.summary, images: [image.url] },
+  };
 }
 
 export default async function CaseStudy({ params }: Params) {

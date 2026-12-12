@@ -17,7 +17,10 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export default function Resume() {
   // The PDF button appears only once public/resume.pdf exists.
-  const hasPdf = fs.existsSync(path.join(process.cwd(), "public", profile.resumePdf));
+  // A PDF you provide in public/, or one the deploy generates from this page
+  // (RESUME_PDF=generated, see scripts/resume-pdf.mjs).
+  const hasPdf =
+    fs.existsSync(path.join(process.cwd(), "public", profile.resumePdf)) || process.env.RESUME_PDF === "generated";
   const work = journey.filter((c) => c.caseStudies?.length).reverse();
   const personal = projects.filter((p) => p.kind === "personal");
   const bySlug = (slug: string) => projects.find((p) => p.slug === slug);
@@ -107,7 +110,7 @@ export default function Resume() {
         </Block>
 
         <Block title="Skills">
-          <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+          <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2 print:grid-cols-4 print:gap-y-1">
             {Object.entries(skills).map(([group, items]) => (
               <div key={group}>
                 <dt className="font-semibold">{group}</dt>
@@ -126,7 +129,7 @@ export default function Resume() {
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-12 print:mt-5">
+    <section className="mt-12 print:mt-4">
       <h2 className="text-2xl font-semibold tracking-tight print:text-[14pt]">{title}</h2>
       <div className="mt-5 grid gap-6 print:mt-2 print:gap-2.5">{children}</div>
     </section>

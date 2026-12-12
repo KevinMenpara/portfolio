@@ -32,6 +32,12 @@ jobs:
           # "/portfolio" on kevinmenpara.github.io, empty with a custom domain.
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          RESUME_PDF: generated
+      # Print the résumé page to out/resume.pdf so the download always matches the site.
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/resume-pdf.mjs
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: out
