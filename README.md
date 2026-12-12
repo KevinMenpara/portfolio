@@ -26,6 +26,7 @@ Project screenshots go in `src/assets/projects/` (WebP, ~1200px wide) and are im
 | `resumePdf` | Résumé PDF in `public/`. The download button appears once the file exists. |
 | `showPhone` | Show or hide the phone number. |
 | `testimonials`, `notes` | Their sections appear once they have entries. |
+| `content/notes/*.md` | On-site notes with their own pages; see `content/notes/README.md`. |
 
 See `TODO.md` for what's left.
 
@@ -36,6 +37,7 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build      # static site in ./out
 npm run typecheck
+npm run test:smoke  # after npm run build: checks every page in ./out
 ```
 
 ## Structure
@@ -53,6 +55,8 @@ src/
 ```
 
 ## Deployment
+
+`.github/workflows/checks.yml` runs on every push and pull request: type check, build, a smoke test of every page (`tests/smoke.mjs`) and Lighthouse minimums (`lighthouserc.json`).
 
 `.github/workflows/links.yml` checks every link on the site weekly.
 

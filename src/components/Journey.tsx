@@ -1,7 +1,6 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { ChapterDetails } from "./ChapterDetails";
+import { MainLine } from "./MainLine";
 import type { Chapter, Change, Project } from "@/content/profile";
 import { branch, shortHash } from "@/lib/branch";
 
@@ -23,41 +22,13 @@ const MAIN = 15;
 const LANE = 47;
 
 export function Journey({ chapters, projects }: Props) {
-  const wrap = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState<Record<string, boolean>>({});
-
-  // Draw the main line in step with scrolling.
-  useEffect(() => {
-    const el = wrap.current;
-    if (!el) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const r = el.getBoundingClientRect();
-      const drawn = Math.min(1, Math.max(0, (window.innerHeight * 0.65 - r.top) / r.height));
-      el.style.setProperty("--drawn", drawn.toFixed(4));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-
   return (
-    <div ref={wrap} className="relative">
-      <div className="mainline absolute bottom-6 top-6 w-[2px]" style={{ left: MAIN - 1 }} aria-hidden="true" />
+    <div className="relative">
+      <MainLine left={MAIN} />
 
       <ol>
         {chapters.map((c, i) => {
           const isHead = i === chapters.length - 1;
-          const isOpen = open[c.id] ?? false;
           const built = (c.projects ?? [])
             .map((slug) => projects.find((p) => p.slug === slug))
             .filter((p): p is Project => Boolean(p));
@@ -96,33 +67,18 @@ export function Journey({ chapters, projects }: Props) {
                   </p>
                 )}
 
-                <div className="mt-5 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={`${c.id}-details`}
-                  onClick={() => setOpen((o) => ({ ...o, [c.id]: !isOpen }))}
-                  className="inline-flex items-center gap-2 rounded-full border border-rule px-4 py-1.5 text-[15px] font-medium transition hover:border-ink/40"
+                <ChapterDetails
+                  id={c.id}
+                  actions={(c.caseStudies ?? []).map((slug, _, all) => (
+                    <Link
+                      key={slug}
+                      href={`/work/${slug}/`}
+                      className="inline-flex items-center rounded-full bg-ink px-4 py-1.5 text-[15px] font-medium text-paper transition hover:opacity-85"
+                    >
+                      {all.length === 1 ? "Read the case study" : `Case study: ${projects.find((p) => p.slug === slug)?.title ?? slug}`}
+                    </Link>
+                  ))}
                 >
-                  <span aria-hidden="true" className={`inline-block transition-transform ${isOpen ? "rotate-45" : ""}`}>
-                    +
-                  </span>
-                  {isOpen ? "Hide the details" : "Read the details"}
-                </button>
-                {(c.caseStudies ?? []).map((slug, _, all) => (
-                  <Link
-                    key={slug}
-                    href={`/work/${slug}/`}
-                    className="inline-flex items-center rounded-full bg-ink px-4 py-1.5 text-[15px] font-medium text-paper transition hover:opacity-85"
-                  >
-                    {all.length === 1 ? "Read the case study" : `Case study: ${projects.find((p) => p.slug === slug)?.title ?? slug}`}
-                  </Link>
-                ))}
-                </div>
-
-                <div id={`${c.id}-details`} className="expand" data-open={isOpen}>
-                  <div>
-                    <div className="max-w-[60ch] pt-6" inert={!isOpen}>
                       <p className="text-lg leading-relaxed text-ink/85">{c.story}</p>
                       {c.changes.length > 0 && (
                         <dl className="mt-5 grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 gap-y-2">
@@ -135,9 +91,7 @@ export function Journey({ chapters, projects }: Props) {
                         </dl>
                       )}
                       <p className="mt-4 text-[15px] text-muted">{c.when}</p>
-                    </div>
-                  </div>
-                </div>
+                </ChapterDetails>
                 </div>
 
                 {c.metric && (

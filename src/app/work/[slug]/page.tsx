@@ -4,8 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getNotes } from "@/lib/notes";
 import { GitHubIcon } from "@/components/icons";
-import { journey, profile, projectBySlug, projects } from "@/content/profile";
+import { JsonLd } from "@/components/JsonLd";
+import { journey, personSchema, profile, projectBySlug, projects, siteUrl } from "@/content/profile";
 import { branch } from "@/lib/branch";
 
 export const dynamicParams = false;
@@ -36,7 +38,23 @@ export default async function CaseStudy({ params }: Params) {
 
   return (
     <>
-      <SiteHeader name={profile.name} onHome={false} />
+      <JsonLd
+        data={{
+          "@type": p.source ? "SoftwareSourceCode" : "CreativeWork",
+          name: p.title,
+          description: p.summary,
+          url: `${siteUrl}/work/${p.slug}/`,
+          dateCreated: p.year,
+          keywords: p.stack.join(", "),
+          ...(p.source ? { codeRepository: p.source } : {}),
+          ...(p.live ? { sameAs: p.live } : {}),
+          ...(p.image ? { image: `${siteUrl}${p.image.src.replace(process.env.NEXT_PUBLIC_BASE_PATH ?? "", "")}` } : {}),
+          author: { "@id": `${siteUrl}/#person` },
+          ...(p.kind === "work" && p.company ? { sourceOrganization: { "@type": "Organization", name: p.company } } : {}),
+          isPartOf: { "@type": "ProfilePage", url: `${siteUrl}/`, mainEntity: personSchema() },
+        }}
+      />
+      <SiteHeader name={profile.name} onHome={false} showNotes={getNotes().length > 0} />
       <main className="mx-auto max-w-6xl px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
         <Link href="/#work" className={`text-muted ${link}`}>
           All projects

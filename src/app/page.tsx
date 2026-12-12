@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
+import { JsonLd } from "@/components/JsonLd";
 import { Journey } from "@/components/Journey";
 import { JourneyOverview } from "@/components/JourneyOverview";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { journey, notes, profile, projects, services, skills, testimonials } from "@/content/profile";
+import { getNotes } from "@/lib/notes";
+import { journey, notes, personSchema, profile, projects, services, siteUrl, skills, testimonials } from "@/content/profile";
 import { branch } from "@/lib/branch";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -15,7 +17,16 @@ const pillLine = "rounded-full border border-ink/25 px-6 py-3 font-semibold tran
 export default function Home() {
   return (
     <>
-      <SiteHeader name={profile.name} />
+      <JsonLd
+        data={{
+          "@type": "ProfilePage",
+          url: `${siteUrl}/`,
+          name: `${profile.name}, ${profile.role.toLowerCase()}`,
+          mainEntity: personSchema(),
+          hasPart: projects.map((p) => ({ "@type": "CreativeWork", name: p.title, url: `${siteUrl}/work/${p.slug}/` })),
+        }}
+      />
+      <SiteHeader name={profile.name} showNotes={getNotes().length > 0} />
       <main>
         <Hero />
 
@@ -93,7 +104,7 @@ function Projects() {
                     </span>
                     <span className="mt-1 block text-2xl font-semibold tracking-tight group-hover:underline">{p.title}</span>
                     <span className="mt-2 block text-muted">{p.summary}</span>
-                    <span className="mt-3 block text-[15px] text-muted/80">{p.stack.join(", ")}</span>
+                    <span className="mt-3 block text-[15px] text-muted">{p.stack.join(", ")}</span>
                   </span>
                 </Link>
               </li>
@@ -144,6 +155,7 @@ function Testimonials() {
 }
 
 function WhereNext() {
+  const siteNotes = getNotes();
   const apps = projects.filter((p) => p.live);
   const rows = [
     {
@@ -182,18 +194,28 @@ function WhereNext() {
         </>
       ),
     },
-    ...(notes.length
+    ...(siteNotes.length + notes.length
       ? [
           {
             q: "Like to read?",
-            a: `${notes.length} note${notes.length === 1 ? "" : "s"} on what I'm building and learning.`,
+            a: `${siteNotes.length + notes.length} note${siteNotes.length + notes.length === 1 ? "" : "s"} on what I'm building and learning.`,
             actions: (
               <>
-                {notes.slice(0, 3).map((n) => (
+                {siteNotes.slice(0, 3).map((n) => (
+                  <Link key={n.slug} href={`/notes/${n.slug}/`} className={pillLine}>
+                    {n.title}
+                  </Link>
+                ))}
+                {notes.slice(0, Math.max(0, 3 - siteNotes.length)).map((n) => (
                   <a key={n.href} href={n.href} {...ext} className={pillLine}>
                     {n.title}
                   </a>
                 ))}
+                {siteNotes.length > 0 && (
+                  <Link href="/notes/" className="self-center px-2 font-semibold underline underline-offset-4">
+                    All notes
+                  </Link>
+                )}
               </>
             ),
           },

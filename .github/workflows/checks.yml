@@ -1,0 +1,40 @@
+name: Checks
+
+# Runs on every push and pull request: type check, build, a smoke test of
+# every page (desktop and phone), and Lighthouse scores with minimums.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # After the build: it generates next-env.d.ts, which types image imports.
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - name: Smoke test every page
+        run: npm run test:smoke
+      - name: Lighthouse
+        run: npx lhci autorun --config=lighthouserc.json
+      - name: Keep the Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lighthouse-report
+          path: lighthouse-report
+          if-no-files-found: ignore
