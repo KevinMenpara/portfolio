@@ -16,6 +16,7 @@ What Claude has built, and what only Kevin can do. Last updated 10 Dec 2026.
 - [x] **Notes:** Markdown files in `content/notes/` get their own pages, a Notes index, a header link, a "Like to read?" route and sitemap entries, all appearing with the first published note. See `content/notes/README.md` for the format.
 - [x] **Designed 404 page** in the git style ("This page isn't on any branch"), showing the address the visitor tried and links back.
 - [x] **Résumé PDF generated on every deploy** from the résumé page (one A4 page), so "Download PDF" always matches the site. A PDF you put in `public/resume.pdf` takes priority.
+- [x] **A social preview image for each case study** (branch colour, title, summary) for links shared on LinkedIn and X; all preview images use the site's font.
 
 ## Kevin's list
 

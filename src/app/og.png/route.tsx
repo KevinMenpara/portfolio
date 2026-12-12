@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { ogFonts } from "@/lib/og-fonts";
 import { journey, profile } from "@/content/profile";
 
 export const dynamic = "force-static";
@@ -11,7 +12,7 @@ export function GET() {
   const tagline = `${profile.role}: secure systems, infrastructure and LLM tooling`;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#f3f3ef", color: "#1a1c21", padding: "72px 80px" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#f3f3ef", color: "#1a1c21", fontFamily: "Bricolage", padding: "72px 80px" }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 112, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>{profile.name}</div>
           <div style={{ display: "flex", fontSize: 40, marginTop: 24, color: "#62666f" }}>{tagline}</div>
@@ -27,6 +28,6 @@ export function GET() {
         </div>
       </div>
     ),
-    size,
+    { ...size, fonts: ogFonts() },
   );
 }
