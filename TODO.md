@@ -28,9 +28,9 @@ What Claude has built, and what only Kevin can do. Last updated 10 Dec 2026.
 - [x] Building a product of your own: OCOS, now mentioned in the "Now" chapter.
 
 ### Quick (minutes)
-- [ ] **Merge [PaymentGateway#9](https://github.com/KevinMenpara/PaymentGateway/pull/9)** before the portfolio PR, so PayMe's case study matches its code.
+- [x] **Merged [PaymentGateway#9](https://github.com/KevinMenpara/PaymentGateway/pull/9)** (PayMe security fixes).
 - [x] **Deleted the 3 suspended Render services.** Render now runs only kmenpara-srs, kmenpara-placebook(-api) and ocos.
-- [ ] **Git & GitHub Path:** make the repo **public**, set Settings → Pages → Source to **GitHub Actions**, re-run the deploy, then ask Claude to unhide `git-path`.
+- [ ] **Git & GitHub Path:** repo is public and the improvements are merged; set Settings → Pages → Source to **GitHub Actions** (still off), then tell Claude to re-run the deploy and show it on the portfolio.
 - [x] **Green-lens:** left as is, a one-time prototype (decided 13 Dec 2026).
 
 ### Content (biggest impact on the portfolio)
