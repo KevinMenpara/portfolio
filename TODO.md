@@ -42,7 +42,8 @@ What Claude has built, and what only Kevin can do. Last updated 13 Dec 2026.
 ### Content (biggest impact on the portfolio)
 - [ ] **Replace the `ASSUMED` lines** in `src/content/profile.ts`, starting with the "Now" chapter's role and availability.
 - [ ] **Confirm GeoPanap** was Rovren client work from 2023, and **review the error-resolving system diagram** (the last step is a guess).
-- [ ] **Testimonials** from your Improwised and Rovren leads; **ask Rovren** about showing the RITAAwards demo video.
+- [ ] **Testimonials** from your Improwised and Rovren leads.
+- [x] **RITAAwards demo video** can't be shown; the case study has a written walkthrough of how a company applies instead (from the RITA-India code).
 - [ ] **First note** (400–800 words), e.g. on the error-resolving system or on building OCOS. Add it as `content/notes/<name>.md` (format in `content/notes/README.md`) or send Claude the text.
 
 ### Accounts that switch on built features

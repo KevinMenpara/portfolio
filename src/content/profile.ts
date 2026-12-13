@@ -244,7 +244,21 @@ export const allProjects: Project[] = [
     title: "RITAAwards registration",
     year: "2023",
     summary: "A secure registration and verification platform for an awards programme, used by 1,000+ people.",
-    stack: ["ToolJet", "AWS S3", "SMTP", "AES-256"],
+    stack: ["ToolJet", "PostgreSQL", "AWS S3", "SMTP", "AES-256"],
+    // A written walkthrough instead of a demo video (the video can't be shown).
+    diagram: {
+      title: "How a company applies",
+      steps: [
+        { name: "Sign up", detail: "The company registers with an email and password; the email format is checked." },
+        { name: "Verify email", detail: "A verification email goes out over SMTP; login stays blocked until it's confirmed." },
+        { name: "Company profile", detail: "Company name, owner, contact number, address, company type and website." },
+        { name: "Choose awards", detail: "The company applies for at least five award categories." },
+        { name: "Answer questions", detail: "The questions for each chosen award load from PostgreSQL." },
+        { name: "Upload documents", detail: "Supporting documents are stored in AWS S3." },
+        { name: "Submit", detail: "Answers are saved per award and the company sees a confirmation page." },
+        { name: "Admin review", detail: "Admins verify each company, judge whether it fits each award, and manage awards, questions and admin roles." },
+      ],
+    },
     // ASSUMED: the problem framing. Add who the awards were for and the timeline.
     problem:
       "An awards programme needed to register and verify more than a thousand applicants, and their personal details had to stay private.",
