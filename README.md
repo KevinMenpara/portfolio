@@ -1,21 +1,35 @@
 # Kevin Menpara — Portfolio
 
-Personal portfolio and landing page, told as a journey (school → DA-IICT → internships → now). Built with **Next.js** (App Router, static export), **TypeScript** and **Tailwind CSS**, deployed to **GitHub Pages**.
+Personal portfolio and landing page: **https://kevinmenpara.com**
 
-Live: https://kevinmenpara.com
+Software engineer in Rajkot, India. I build and measure AI systems in real operations, to prove how people and intelligent systems do their best work together. The site tells that story as a git history: each chapter is a commit on the main line (school, DA-IICT, internships at Rovren and Improwised, graduation, now), and personal projects branch off and merge back.
+
+Built with **Next.js** (App Router, static export), **TypeScript** and **Tailwind CSS**, deployed to **GitHub Pages** on a custom domain.
+
+## Live apps
+
+| App | Address | Hosting |
+| --- | --- | --- |
+| Portfolio | https://kevinmenpara.com | GitHub Pages (this repo) |
+| OCOS (Operational Cognition OS) | https://ocos.kevinmenpara.com | Render |
+| Git & GitHub Path | https://git-github-guide.kevinmenpara.com | GitHub Pages ([source](https://github.com/KevinMenpara/git-github-learning)) |
+| Placebook | https://placebook.kevinmenpara.com | Front end on GitHub Pages, API on Render ([source](https://github.com/KevinMenpara/Placebook-public)) |
+| Student Registration System | https://srs.kevinmenpara.com | Render ([source](https://github.com/KevinMenpara/Student-Registration-System)) |
+
+Demo logins for Placebook and SRS are on their case-study pages. DNS for kevinmenpara.com is on Hostinger.
 
 ## Updating content
 
-All text lives in one file: the journey chapters, projects and their case studies, services, notes, skills and links.
+All text lives in one file: the journey chapters, projects and their case studies, services, skills and links.
 
 ```
 src/content/profile.ts
 ```
 
-Edit it, commit, and push to `main` — the site rebuilds and deploys automatically.
-Placeholder text written during the redesign is marked `ASSUMED`; search for it and replace it with your own story. Notes appear on the site once `notes` has at least one entry. To make the contact form send messages directly, set `contactEndpoint` (e.g. a Formspree URL); otherwise it opens the visitor's email app.
+Edit it, commit, and push to `main`; the site rebuilds and deploys automatically.
+Placeholder text written during the redesign is marked `ASSUMED`; search for it and replace it with your own story.
 
-Project screenshots go in `src/assets/projects/` (WebP, ~1200px wide) and are imported at the top of `profile.ts`.
+Project screenshots go in `src/assets/projects/` (WebP, ~1200px wide) and are imported at the top of `profile.ts`. Notes are Markdown files in `content/notes/` (format in `content/notes/README.md`).
 
 ## Switches in `profile.ts`
 
@@ -23,10 +37,11 @@ Project screenshots go in `src/assets/projects/` (WebP, ~1200px wide) and are im
 | --- | --- |
 | `contactEndpoint` | Form backend URL (e.g. Formspree). Empty: the form opens the visitor's email app. |
 | `analytics.goatcounter` | GoatCounter code. Empty: no analytics script loads. |
-| `resumePdf` | Résumé PDF in `public/`. The download button appears once the file exists. |
+| `resumePdf` | Résumé PDF. Generated from the résumé page on every deploy; a file in `public/` takes priority. |
 | `showPhone` | Show or hide the phone number. |
 | `testimonials`, `notes` | Their sections appear once they have entries. |
-| `content/notes/*.md` | On-site notes with their own pages; see `content/notes/README.md`. |
+| Chapter `links` | Extra buttons on a journey chapter (e.g. "Open OCOS"). |
+| Project `demo`, `short` | Demo login shown on the case study; short label for long titles. |
 
 See `TODO.md` for what's left.
 
@@ -34,32 +49,33 @@ See `TODO.md` for what's left.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # static site in ./out
-npm run typecheck
-npm run test:smoke  # after npm run build: checks every page in ./out
+npm run dev         # http://localhost:3000
+npm run build       # static site in ./out
+npm run typecheck   # after a build (types for images come from the build)
+npm run test:smoke  # after a build: checks every page in ./out
 ```
 
 ## Structure
 
 ```
 src/
-  app/          layout (metadata, theme), page (all sections), global styles, favicon
-  app/work/     one case-study page per project
-  app/resume/   résumé page, built from the same content (prints cleanly)
-  app/og.png/   social preview image, generated at build time
-  components/   SiteHeader, Journey, ContactForm, SiteFooter, ThemeToggle, icons
-  content/      profile.ts — the site's content
-  assets/       images imported by the content file
-.github/workflows/deploy.yml   build + deploy to GitHub Pages
+  app/            layout (metadata, theme), home page, 404, sitemap, robots, icon
+  app/work/       one case-study page (and social preview image) per project
+  app/resume/     résumé page, built from the same content (prints to one A4 page)
+  app/notes/      notes index and one page per note
+  app/og.png/     site social preview image, generated at build time
+  components/     Journey (git graph), ChapterDetails, ContactForm, JsonLd, header, footer, theme toggle
+  content/        profile.ts: the site's content
+  lib/            branch colours, notes loader, fonts for preview images
+  assets/         images imported by the content file
+content/notes/    Markdown notes
+scripts/          resume-pdf.mjs: prints the résumé page to resume.pdf at deploy
+tests/            smoke.mjs: every page at desktop and phone size
 ```
 
-## Deployment
+## Automation
 
-`.github/workflows/checks.yml` runs on every push and pull request: type check, build, a smoke test of every page (`tests/smoke.mjs`) and Lighthouse minimums (`lighthouserc.json`).
-
-`.github/workflows/links.yml` checks every link on the site weekly.
-
-`.github/workflows/deploy.yml` builds on every push to `main` and publishes `out/` to GitHub Pages.
-In the repo's **Settings → Pages**, set **Source** to **GitHub Actions**.
-The base path is detected automatically, so adding a custom domain later needs no code change.
+- `.github/workflows/checks.yml` runs on every push and pull request: build, type check, smoke test (`tests/smoke.mjs`) and Lighthouse minimums (`lighthouserc.json`).
+- `.github/workflows/deploy.yml` builds on every push to `main`, generates the résumé PDF and publishes `out/` to GitHub Pages. The base path and site address come from the Pages settings, so the custom domain needs no code change.
+- `.github/workflows/links.yml` checks every link on the site weekly.
+- `.github/dependabot.yml` opens one grouped update PR a month for npm (minor and patch) and one for GitHub Actions. Actions are pinned to exact commits.
