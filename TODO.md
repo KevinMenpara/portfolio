@@ -29,9 +29,9 @@ What Claude has built, and what only Kevin can do. Last updated 10 Dec 2026.
 
 ### Quick (minutes)
 - [ ] **Merge [PaymentGateway#9](https://github.com/KevinMenpara/PaymentGateway/pull/9)** before the portfolio PR, so PayMe's case study matches its code.
-- [ ] **Delete the 3 suspended Render services:** [PaymentGateway](https://dashboard.render.com/web/srv-cr73lb23esus7389q2jg), [Student-Registration-System](https://dashboard.render.com/web/srv-cr6b3gdumphs73biutcg), [Placebook](https://dashboard.render.com/web/srv-cr16cijtq21c73cpimo0) (Settings → Delete Web Service).
+- [x] **Deleted the 3 suspended Render services.** Render now runs only kmenpara-srs, kmenpara-placebook(-api) and ocos.
 - [ ] **Git & GitHub Path:** make the repo **public**, set Settings → Pages → Source to **GitHub Actions**, re-run the deploy, then ask Claude to unhide `git-path`.
-- [ ] **Green-lens:** ask your teammate to change their MongoDB Atlas password; replace the QR Code Generator API token.
+- [x] **Green-lens:** left as is, a one-time prototype (decided 13 Dec 2026).
 
 ### Content (biggest impact on the portfolio)
 - [ ] **Replace the `ASSUMED` lines** in `src/content/profile.ts`, starting with the "Now" chapter's role and availability.
