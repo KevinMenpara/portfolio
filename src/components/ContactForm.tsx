@@ -5,7 +5,8 @@ import { useState } from "react";
 type Props = { email: string; endpoint: string };
 
 const topics = [
-  { value: "job", label: "A job or internship" },
+  { value: "measure", label: "Measuring AI in your operations" },
+  { value: "job", label: "A job or consulting role" },
   { value: "project", label: "A project I need built" },
   { value: "apps", label: "One of your apps" },
   { value: "other", label: "Something else" },
@@ -78,7 +79,7 @@ export function ContactForm({ email, endpoint }: Props) {
           <label htmlFor="topic" className="font-semibold">
             What's this about?
           </label>
-          <select id="topic" name="topic" className={field} defaultValue="job">
+          <select id="topic" name="topic" className={field} defaultValue="measure">
             {topics.map((t) => (
               <option key={t.value} value={t.value}>
                 {t.label}

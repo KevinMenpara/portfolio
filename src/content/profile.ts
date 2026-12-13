@@ -80,7 +80,7 @@ export const profile = {
   name: "Kevin Menpara",
   role: "Software engineer",
   promise:
-    "I build secure systems and the tooling that keeps infrastructure running, from LLM-powered incident fixes to apps used by a thousand people.",
+    "I build and measure AI systems in real operations, to prove how people and intelligent systems do their best work together.",
   location: "Rajkot, Gujarat, India",
   email: "kevinmenpara2208@gmail.com",
   phone: "+91 91068 02005",
@@ -186,11 +186,13 @@ export const journey: Chapter[] = [
     when: "2026",
     title: "What's next",
     place: "Rajkot, India",
-    summary: "Focused on backend, infrastructure and LLM tooling, and open to new work.", // ASSUMED
-    // ASSUMED: replace with your current role, company and focus.
+    summary: "Building OCOS and an open method for measuring how people and AI systems work together.",
     story:
-      "After graduating I've kept building on what the internships taught me: backend systems, infrastructure, and using LLMs to make operations calmer. I'm now building OCOS (Operational Cognition OS), which turns how a team says work should happen into a workflow that runs, keeps people on time, and explains what is going on. I'm open to full-time roles, freelance projects and conversations with early-stage teams.",
-    changes: [{ kind: "added", text: "Building OCOS: design, run and improve how your organization works" }],
+      "At Improwised I watched an AI fix infrastructure errors and kept asking the next question: did the fix actually work, and who owned it when it didn't? That question is now my work. I'm building OCOS (Operational Cognition OS), which shows who owns each piece of work across people and AI agents, where it's stuck, and whether it's improving. Alongside it I'm writing an open method for measuring that work, honestly and neutrally, whoever built the system. I publish what I measure, including what doesn't work.",
+    changes: [
+      { kind: "added", text: "Building OCOS: who owns the work, across people and AI agents" },
+      { kind: "added", text: "Writing an open method for measuring human and AI work" },
+    ],
   },
 ];
 
@@ -431,7 +433,7 @@ export const skills = {
 };
 
 /** Where the site is published; used for sitemap and social previews. */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://kevinmenpara.github.io/portfolio").replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://kevinmenpara.com").replace(/\/$/, "");
 
 /** schema.org Person for structured data (no phone number). */
 export function personSchema() {

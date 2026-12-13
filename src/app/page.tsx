@@ -40,7 +40,7 @@ export default function Home() {
         <WhereNext />
 
         <section id="contact" aria-labelledby="contact-h" className={`${shell} py-20 sm:py-28`}>
-          <SectionHead id="contact-h" title="Get in touch" note="Tell me what it's about and I'll reply within a couple of days." />
+          <SectionHead id="contact-h" title="Get in touch" note="Open to select roles and consulting in AI operations. Tell me what it's about and I'll reply within a couple of days." />
           <ContactForm email={profile.email} endpoint={profile.contactEndpoint} />
         </section>
       </main>
