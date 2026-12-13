@@ -334,12 +334,10 @@ export const allProjects: Project[] = [
   {
     slug: "git-path",
     kind: "personal",
-    // Hidden until the repo is public and the site is live: then set hidden to false.
-    hidden: true,
     color: "violet",
     title: "Git & GitHub Path",
     year: "2025",
-    summary: "A free, step-by-step guide to Git and GitHub: 48 topics in 16 phases, from first commit to internals.",
+    summary: "A free, step-by-step guide to Git and GitHub: 48 topics in 16 phases plus a command cheat sheet, from first commit to internals.",
     stack: ["Next.js", "React", "Tailwind CSS", "GitHub Pages"],
     live: "https://kevinmenpara.github.io/git-github-learning/",
     source: "https://github.com/KevinMenpara/git-github-learning",
@@ -348,7 +346,8 @@ export const allProjects: Project[] = [
     approach: [
       "Wrote 48 topics in 16 phases, each with explanations, diagrams and commands you can copy.",
       "Built it with Next.js as a static site: every topic has its own page, title and previous/next links, so any topic can be linked to and found in search.",
-      "Deployed it to GitHub Pages with a pinned GitHub Actions workflow.",
+      "Added topic search, one-click copy on every code block, and a searchable command cheat sheet.",
+      "Deployed it to GitHub Pages with pinned GitHub Actions workflows that lint and build every change.",
     ],
     outcome: "A complete, free Git and GitHub curriculum anyone can follow from start to finish, or link to one topic at a time.",
   },
