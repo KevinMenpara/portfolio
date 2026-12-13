@@ -101,7 +101,7 @@ export const profile = {
   /** Résumé PDF in /public. The download button appears once the file exists. */
   resumePdf: "resume.pdf",
   /** Privacy-friendly analytics. Set your GoatCounter code (e.g. "kmenpara") to switch it on. */
-  analytics: { goatcounter: "" },
+  analytics: { goatcounter: "kevinmenpara" },
 };
 
 /* ───────────────────────── Journey ───────────────────────── */

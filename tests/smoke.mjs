@@ -59,9 +59,15 @@ const paths = await pages();
 for (const path of paths) {
   for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
     const page = await browser.newPage({ viewport });
+    // Analytics is a third-party script: keep the test independent of it.
+    await page.route("https://gc.zgo.at/**", (route) => route.abort());
     const problems = [];
     page.on("pageerror", (e) => problems.push(`script error: ${e.message}`));
-    page.on("console", (m) => m.type() === "error" && problems.push(`console: ${m.text()}`));
+    page.on("console", (m) => {
+      if (m.type() !== "error") return;
+      if (/gc\.zgo\.at/.test(m.location()?.url ?? "")) return; // the blocked analytics script
+      problems.push(`console: ${m.text()}`);
+    });
     page.on("response", (r) => r.url().startsWith(BASE) && r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
     const response = await page.goto(BASE + path, { waitUntil: "networkidle" });
     if (response?.status() !== 200) problems.push(`status ${response?.status()}`);
