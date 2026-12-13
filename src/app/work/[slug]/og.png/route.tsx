@@ -34,7 +34,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
           <div style={{ display: "flex", width: 7, flexGrow: 1, background: colour }} />
           <div style={{ display: "flex", width: 34, height: 34, borderRadius: 17, background: "#1a1c21" }} />
         </div>
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flexGrow: 1 }}>
+        {/* 1200 wide − 64 + 80 padding − 34 line − 48 gap = 974: keeps long summaries inside the right margin. */}
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flexGrow: 1, width: 974 }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontSize: 30, color: colour }}>{label}</div>
             <div style={{ display: "flex", fontSize: 92, fontWeight: 700, letterSpacing: -3, lineHeight: 1.02, marginTop: 20 }}>{p.title}</div>
