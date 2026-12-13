@@ -34,7 +34,14 @@ jobs:
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
           RESUME_PDF: generated
       # Print the résumé page to out/resume.pdf so the download always matches the site.
-      - run: npx playwright install --with-deps chromium
+      # Retried: the runner's package mirrors sometimes refuse a download.
+      - name: Install Chromium
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            echo "Install failed (attempt $attempt), retrying in 20s"; sleep 20
+          done
+          exit 1
       - run: node scripts/resume-pdf.mjs
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
