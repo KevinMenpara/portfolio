@@ -46,7 +46,7 @@ What Claude has built, and what only Kevin can do. Last updated 13 Dec 2026.
 ### Accounts that switch on built features
 - [ ] **Formspree** endpoint → `contactEndpoint` (contact form sends directly).
 - [ ] **GoatCounter** code → `analytics.goatcounter` (analytics on).
-- [ ] **Google Search Console:** add a *Domain* property for kevinmenpara.com and send Claude the `google-site-verification=…` TXT value; Claude adds it on Hostinger and you submit `https://kevinmenpara.com/sitemap.xml` (plus the guide's sitemap).
+- [x] **Google Search Console:** kevinmenpara.com verified as a Domain property (covers every subdomain); portfolio and guide sitemaps submitted. Keep the `google-site-verification` TXT record on Hostinger.
 
 ### Bigger moves
 - [x] **Custom domain:** https://kevinmenpara.com (bought on Hostinger, DNS pointed at GitHub Pages, HTTPS on, domain verified with GitHub). Old `kevinmenpara.github.io/portfolio` links redirect.
