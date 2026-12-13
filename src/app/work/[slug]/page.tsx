@@ -105,7 +105,7 @@ export default async function CaseStudy({ params }: Params) {
           </dl>
 
           {p.demo && p.live && (
-            <div className="mt-8 max-w-xl rounded-2xl border border-rule bg-lift p-5">
+            <div id="demo" className="mt-8 max-w-xl scroll-mt-24 rounded-2xl border border-rule bg-lift p-5">
               <p className="font-semibold">Try the demo</p>
               <p className="mt-1 text-muted">
                 Log in with <span className="select-all font-mono text-[15px] text-ink">{p.demo.email}</span> and password{" "}
