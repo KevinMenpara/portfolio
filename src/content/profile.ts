@@ -97,7 +97,7 @@ export const profile = {
    * Optional form backend (e.g. a Formspree or Web3Forms endpoint URL).
    * Left empty, the contact form opens the visitor's email app instead.
    */
-  contactEndpoint: "",
+  contactEndpoint: "https://formspree.io/f/mljnbnjb",
   /** Résumé PDF in /public. The download button appears once the file exists. */
   resumePdf: "resume.pdf",
   /** Privacy-friendly analytics. Set your GoatCounter code (e.g. "kmenpara") to switch it on. */

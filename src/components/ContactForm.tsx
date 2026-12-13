@@ -37,7 +37,16 @@ export function ContactForm({ email, endpoint }: Props) {
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...data, subject: topic }),
+        // Formspree: "email" becomes the reply-to address, "_subject" the subject line,
+        // and "_gotcha" is a spam trap (bots fill it, people never see it).
+        body: JSON.stringify({
+          name: data.name,
+          email: data.reply,
+          topic,
+          message: data.message,
+          _subject: `Portfolio: ${topic} (from ${data.name})`,
+          _gotcha: data._gotcha ?? "",
+        }),
       });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
@@ -75,6 +84,8 @@ export function ContactForm({ email, endpoint }: Props) {
       </div>
 
       <form onSubmit={onSubmit} className="grid gap-5">
+        {/* Spam trap: hidden from people and screen readers; bots fill it in. */}
+        <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
         <div className="grid gap-2">
           <label htmlFor="topic" className="font-semibold">
             What's this about?

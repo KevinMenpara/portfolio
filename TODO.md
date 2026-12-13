@@ -44,7 +44,7 @@ What Claude has built, and what only Kevin can do. Last updated 13 Dec 2026.
 - [ ] **First note** (400–800 words), e.g. on the error-resolving system or on building OCOS. Add it as `content/notes/<name>.md` (format in `content/notes/README.md`) or send Claude the text.
 
 ### Accounts that switch on built features
-- [ ] **Formspree** endpoint → `contactEndpoint` (contact form sends directly).
+- [x] **Formspree** contact form on (messages go to your email; dashboard at formspree.io; reply goes straight to the sender). Free plan: 50 messages a month.
 - [x] **GoatCounter** analytics on (code `kevinmenpara`; dashboard at https://kevinmenpara.goatcounter.com). No cookies, so no consent banner.
 - [x] **Google Search Console:** kevinmenpara.com verified as a Domain property (covers every subdomain); portfolio and guide sitemaps submitted. Keep the `google-site-verification` TXT record on Hostinger.
 
