@@ -209,7 +209,7 @@ export const allProjects: Project[] = [
     company: "Improwised Technology",
     color: "main",
     title: "Error-resolving system",
-    year: "2023–24",
+    year: "2024",
     summary: "Finds the root cause of Kubernetes errors and fixes the safe ones itself: 34% faster than DevOps engineers on a 3,000-environment test suite.",
     stack: ["Python", "Llama 3", "Mistral", "RAG", "Outlines", "Robusta", "Slack", "Message queue", "Kubernetes"],
     diagram: {
@@ -233,7 +233,7 @@ export const allProjects: Project[] = [
       "Flagged every error. Solvable ones the AI fixed itself, running recovery commands on production through connectors (similar to MCP today). Risky ones, such as scaling resources or restarting or destroying clusters, went to DevOps on Slack with the AI's findings and proposed approach.",
       "Guardrails in the connector layer: allow and deny lists of commands, like permissions and hooks, so only pre-approved commands could reach production.",
       "Managed context for Llama 3 8B's 8k-token window with a templated library of Python scripts and prompts that extracted the key lines from long multi-service logs.",
-      "Started with Mistral, then Llama. Later moved to a fine-tuned, quantized Llama 3 8B run in-house, because cloud providers' rate limits capped throughput and RAG over the cheat sheets used many tokens per call.",
+      "In 2024 it started on Mistral, then moved to Llama, and later to a fine-tuned, quantized Llama 3 8B run in-house, because cloud providers' rate limits capped throughput and RAG over the cheat sheets used many tokens per call.",
       "Model traffic went through an LLM proxy, and Outlines kept the model's answers in a predictable, structured shape.",
       "Put a message queue between alert intake and analysis, so bursts of alerts were never dropped.",
     ],
