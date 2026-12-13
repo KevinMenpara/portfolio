@@ -1,6 +1,6 @@
 # Portfolio to-do
 
-What Claude has built, and what only Kevin can do. Last updated 10 Dec 2026.
+What Claude has built, and what only Kevin can do. Last updated 13 Dec 2026.
 
 ## Claude's list
 
@@ -44,5 +44,5 @@ What Claude has built, and what only Kevin can do. Last updated 10 Dec 2026.
 - [ ] **GoatCounter** code → `analytics.goatcounter` (analytics on).
 
 ### Bigger moves
-- [ ] **Custom domain** (renew kmmenpara.xyz, CNAME to `kevinmenpara.github.io`, set in Pages settings).
+- [x] **Custom domain:** https://kevinmenpara.com (bought on Hostinger, DNS pointed at GitHub Pages, HTTPS on, domain verified with GitHub). Old `kevinmenpara.github.io/portfolio` links redirect.
 - [ ] **SRS:** if the 4 accounts in the old committed database were real people, have them change their passwords.
