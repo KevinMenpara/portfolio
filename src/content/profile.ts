@@ -259,9 +259,8 @@ export const allProjects: Project[] = [
         { name: "Admin review", detail: "Admins verify each company, judge whether it fits each award, and manage awards, questions and admin roles." },
       ],
     },
-    // ASSUMED: the problem framing. Add who the awards were for and the timeline.
     problem:
-      "An awards programme needed to register and verify more than a thousand applicants, and their personal details had to stay private.",
+      "The Rajkot Information Technology Association (RITA) needed one place for 500+ IT companies across Saurashtra to apply for its 2023 awards: verified sign-ups, company details, answers for each award, supporting documents, and a way for admins to review and judge every entry.",
     approach: [
       "Built the RITAAwards registration system with ToolJet, storing uploads in AWS S3 and sending verification through SMTP.",
       "Encrypted sensitive data with AES-256, reducing data-breach risk by 95%.",
