@@ -9,7 +9,7 @@ const size = { width: 1200, height: 630 };
 /** Social preview: name, role, and the journey line with its commits. */
 export function GET() {
   const n = journey.length;
-  const tagline = `${profile.role}: secure systems, infrastructure and LLM tooling`;
+  const tagline = `${profile.role}: building and measuring AI systems in real operations`;
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#f3f3ef", color: "#1a1c21", fontFamily: "Bricolage", padding: "72px 80px" }}>

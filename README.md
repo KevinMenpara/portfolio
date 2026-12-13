@@ -2,7 +2,7 @@
 
 Personal portfolio and landing page, told as a journey (school → DA-IICT → internships → now). Built with **Next.js** (App Router, static export), **TypeScript** and **Tailwind CSS**, deployed to **GitHub Pages**.
 
-Live: https://kevinmenpara.github.io/portfolio/
+Live: https://kevinmenpara.com
 
 ## Updating content
 
