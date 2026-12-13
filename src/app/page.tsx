@@ -183,14 +183,23 @@ function WhereNext() {
     },
     {
       q: "Want to try my apps?",
-      a: "Three of my projects are live. Have a click around.",
+      a: `${["No", "One", "Two", "Three", "Four", "Five", "Six"][apps.length] ?? apps.length} of my projects ${apps.length === 1 ? "is" : "are"} live. Demo logins are on each case study.`,
       actions: (
         <>
-          {apps.map((p) => (
-            <a key={p.slug} href={p.live} {...ext} className={`rounded-full border-2 px-5 py-2.5 font-semibold transition hover:opacity-80 ${branch[p.color].border} ${branch[p.color].text}`}>
-              {p.title.length > 16 ? p.title.split(" ").map((w) => w[0]).join("") : p.title}
-            </a>
-          ))}
+          {apps.map((p) => {
+            const cls = `rounded-full border-2 px-5 py-2.5 font-semibold transition hover:opacity-80 ${branch[p.color].border} ${branch[p.color].text}`;
+            const label = p.short ?? p.title;
+            // Apps with a demo login go to the case study first, for the login and the wake-up note.
+            return p.demo ? (
+              <Link key={p.slug} href={`/work/${p.slug}/#demo`} className={cls}>
+                {label}
+              </Link>
+            ) : (
+              <a key={p.slug} href={p.live} {...ext} className={cls}>
+                {label}
+              </a>
+            );
+          })}
         </>
       ),
     },

@@ -59,6 +59,8 @@ export type Project = {
   stack: string[];
   image?: StaticImageData;
   live?: string;
+  /** Short label for buttons when the title is long. */
+  short?: string;
   source?: string;
   /** Optional architecture diagram on the case-study page. */
   diagram?: { title: string; steps: { name: string; detail: string; assumed?: boolean }[] };
@@ -290,6 +292,7 @@ export const allProjects: Project[] = [
     stack: ["Python", "Django", "GitHub Actions", "Heroku"],
     image: srs,
     live: "https://kmenpara-srs.onrender.com/",
+    short: "SRS",
     source: "https://github.com/KevinMenpara/Student-Registration-System",
     demo: {
       email: "student@demo.test",
@@ -340,6 +343,7 @@ export const allProjects: Project[] = [
     summary: "A free, step-by-step guide to Git and GitHub: 48 topics in 16 phases plus a command cheat sheet, from first commit to internals.",
     stack: ["Next.js", "React", "Tailwind CSS", "GitHub Pages"],
     live: "https://kevinmenpara.github.io/git-github-learning/",
+    short: "Git guide",
     source: "https://github.com/KevinMenpara/git-github-learning",
     problem:
       "Most Git tutorials stop at add, commit and push, and the advanced material is scattered across man pages and blog posts. Learners need one path that goes from the basics to rebasing, bisect, Actions and Git internals.",

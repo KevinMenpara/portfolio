@@ -152,7 +152,12 @@ function BranchBlock({ project: p }: { project: Project }) {
           <Link href={`/work/${p.slug}/`} className="underline decoration-rule underline-offset-4 hover:decoration-ink">
             Case study
           </Link>
-          {p.live && (
+          {p.live && p.demo && (
+            <Link href={`/work/${p.slug}/#demo`} className="underline decoration-rule underline-offset-4 hover:decoration-ink">
+              Try the demo
+            </Link>
+          )}
+          {p.live && !p.demo && (
             <a href={p.live} target="_blank" rel="noopener noreferrer" className="underline decoration-rule underline-offset-4 hover:decoration-ink">
               Live app
             </a>
