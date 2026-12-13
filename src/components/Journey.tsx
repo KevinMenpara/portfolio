@@ -69,15 +69,28 @@ export function Journey({ chapters, projects }: Props) {
 
                 <ChapterDetails
                   id={c.id}
-                  actions={(c.caseStudies ?? []).map((slug, _, all) => (
-                    <Link
-                      key={slug}
-                      href={`/work/${slug}/`}
-                      className="inline-flex items-center rounded-full bg-ink px-4 py-1.5 text-[15px] font-medium text-paper transition hover:opacity-85"
-                    >
-                      {all.length === 1 ? "Read the case study" : `Case study: ${projects.find((p) => p.slug === slug)?.title ?? slug}`}
-                    </Link>
-                  ))}
+                  actions={[
+                    ...(c.caseStudies ?? []).map((slug, _, all) => (
+                      <Link
+                        key={slug}
+                        href={`/work/${slug}/`}
+                        className="inline-flex items-center rounded-full bg-ink px-4 py-1.5 text-[15px] font-medium text-paper transition hover:opacity-85"
+                      >
+                        {all.length === 1 ? "Read the case study" : `Case study: ${projects.find((p) => p.slug === slug)?.title ?? slug}`}
+                      </Link>
+                    )),
+                    ...(c.links ?? []).map((l) => (
+                      <a
+                        key={l.href}
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center rounded-full border border-ink/25 px-4 py-1.5 text-[15px] font-medium transition hover:border-ink"
+                      >
+                        {l.label}
+                      </a>
+                    )),
+                  ]}
                 >
                       <p className="text-lg leading-relaxed text-ink/85">{c.story}</p>
                       {c.changes.length > 0 && (

@@ -35,6 +35,8 @@ export type Chapter = {
   caseStudies?: string[];
   /** Slugs of personal projects built during this chapter; drawn as branches. */
   projects?: string[];
+  /** External links shown as buttons with the chapter, e.g. a live product. */
+  links?: { label: string; href: string }[];
 };
 
 /** Each project's branch colour, used everywhere the project appears. */
@@ -193,6 +195,7 @@ export const journey: Chapter[] = [
       { kind: "added", text: "Building OCOS: who owns the work, across people and AI agents" },
       { kind: "added", text: "Writing an open method for measuring human and AI work" },
     ],
+    links: [{ label: "Open OCOS", href: "https://ocos.kevinmenpara.com/" }],
   },
 ];
 
