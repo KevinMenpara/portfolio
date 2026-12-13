@@ -9,7 +9,7 @@ What Claude has built, and what only Kevin can do. Last updated 10 Dec 2026.
 - [x] Project line-up from the review of every repo; GitHub profile README rewritten.
 - [x] Secrets removed from five repos; committed GitHub token removed from Placebook.
 - [x] SRS and Placebook deployable on Render with demo accounts; Placebook moved to OpenStreetMap (no Google keys).
-- [x] Git & GitHub Path turned into a product (one page per topic, GitHub Pages deploy). Hidden on the portfolio until it's live.
+- [x] Git & GitHub Path turned into a product: one page per topic, topic search, copy buttons, cheat sheet, CI checks; live on GitHub Pages and shown on the portfolio.
 - [x] **PayMe security fix** ([PaymentGateway#9](https://github.com/KevinMenpara/PaymentGateway/pull/9)): hashed passwords, private receipts, hashed one-time codes with limits, 10 tests. PayMe is back on the portfolio with an honest case study.
 - [x] **Structured data** for search engines: a ProfilePage with your Person details on the home page, and each case study described as a project with author, stack and links.
 - [x] **Automated checks** on every push and PR: type check, build, a smoke test of every page on desktop and phone (errors, broken links, sideways scroll, scripts running), and Lighthouse minimums on the median of 3 runs (accessibility 95, best practices 90, SEO 95; performance 65 as a regression guard, since shared CI machines score lower than real devices). Fixing what it found raised the home page to 98 performance and 100 accessibility.
@@ -30,7 +30,7 @@ What Claude has built, and what only Kevin can do. Last updated 10 Dec 2026.
 ### Quick (minutes)
 - [x] **Merged [PaymentGateway#9](https://github.com/KevinMenpara/PaymentGateway/pull/9)** (PayMe security fixes).
 - [x] **Deleted the 3 suspended Render services.** Render now runs only kmenpara-srs, kmenpara-placebook(-api) and ocos.
-- [ ] **Git & GitHub Path:** repo is public and the improvements are merged; set Settings → Pages → Source to **GitHub Actions** (still off), then tell Claude to re-run the deploy and show it on the portfolio.
+- [x] **Git & GitHub Path is live:** https://kevinmenpara.github.io/git-github-learning/ (on the portfolio and GitHub profile).
 - [x] **Green-lens:** left as is, a one-time prototype (decided 13 Dec 2026).
 
 ### Content (biggest impact on the portfolio)
