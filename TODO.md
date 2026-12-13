@@ -45,7 +45,7 @@ What Claude has built, and what only Kevin can do. Last updated 13 Dec 2026.
 
 ### Accounts that switch on built features
 - [ ] **Formspree** endpoint → `contactEndpoint` (contact form sends directly).
-- [ ] **GoatCounter** code → `analytics.goatcounter` (analytics on).
+- [x] **GoatCounter** analytics on (code `kevinmenpara`; dashboard at https://kevinmenpara.goatcounter.com). No cookies, so no consent banner.
 - [x] **Google Search Console:** kevinmenpara.com verified as a Domain property (covers every subdomain); portfolio and guide sitemaps submitted. Keep the `google-site-verification` TXT record on Hostinger.
 
 ### Bigger moves
