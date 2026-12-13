@@ -26,7 +26,14 @@ jobs:
       - run: npm run build
       # After the build: it generates next-env.d.ts, which types image imports.
       - run: npm run typecheck
-      - run: npx playwright install --with-deps chromium
+      # Retried: the runner's package mirrors sometimes refuse a download.
+      - name: Install Chromium
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            echo "Install failed (attempt $attempt), retrying in 20s"; sleep 20
+          done
+          exit 1
       - name: Smoke test every page
         run: npm run test:smoke
       - name: Lighthouse
