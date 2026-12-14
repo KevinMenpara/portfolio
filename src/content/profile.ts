@@ -275,10 +275,10 @@ export const allProjects: Project[] = [
   {
     slug: "geopanap",
     kind: "work",
-    company: "Rovren Technology", // ASSUMED: confirm this was Rovren client work
+    company: "Improwised Technology, with Rovren",
     color: "main",
     title: "GeoPanap",
-    year: "2023", // ASSUMED year
+    year: "2023",
     summary: "A land-lease and environmental-compliance platform for a semi-government agency in the mining sector.",
     stack: ["ToolJet", "PostgreSQL", "PostgREST", "AWS S3", "Docker", "sql-migrate"],
     diagram: {
@@ -346,9 +346,9 @@ export const allProjects: Project[] = [
       password: "DemoPlace2026",
       note: "The API is on Render's free tier: the first visit can take up to a minute to wake it.",
     },
-    // ASSUMED: if Placebook started from a course, add a line saying what you built beyond it.
     problem: "Travel recommendations get lost in chat threads. Placebook gives each place a page with a photo, an address and a map.",
     approach: [
+      "Started from the Udemy course \"React, NodeJS, Express & MongoDB – The MERN Fullstack Guide\", then took it further: OpenStreetMap instead of Google Maps (no API keys), uploads stored in MongoDB so they survive restarts, a seeded demo account, API tests in CI, and a live deployment.",
       "React front end with sign-up, login and per-user collections of places.",
       "Express and Node.js API with JWT authentication, image uploads and MongoDB storage.",
       "Addresses are turned into coordinates with OpenStreetMap's Nominatim, and each place is shown on a Leaflet map, with no API keys or billing.",
@@ -406,7 +406,7 @@ export const projects: Project[] = allProjects.filter((p) => !p.hidden);
 
 /* ───────────────────────── Routes at the end ───────────────────────── */
 
-// ASSUMED: the services you offer for freelance work.
+// The services offered for freelance work.
 export const services: Service[] = [
   {
     title: "Backends and APIs",
@@ -414,9 +414,9 @@ export const services: Service[] = [
     stack: ["Django", "Node.js", "PostgreSQL"],
   },
   {
-    title: "LLM features and tooling",
-    body: "Practical LLM integrations: summarising, classifying and resolving, with guardrails.",
-    stack: ["Python", "LLMs"],
+    title: "Measuring AI in your operations",
+    body: "Find out whether the AI in your operations is actually working: who owns each step, where work gets stuck, and what changed, measured honestly against the work before it.",
+    stack: ["Evaluation", "KPIs", "LLMs"],
   },
   {
     title: "Containers and deployment",
