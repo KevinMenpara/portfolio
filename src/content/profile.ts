@@ -113,11 +113,10 @@ export const journey: Chapter[] = [
     when: "2019 – 2021",
     title: "Higher secondary",
     place: "Lotus High School",
-    summary: "Finished school with distinction and chose to study technology.", // ASSUMED
-    // ASSUMED: story wording. Add how you first got into programming.
+    summary: "Finished school (PCM) with distinction and chose to study technology.",
     story:
-      "Finished school with a first-class distinction and decided to study technology. This is where the curiosity about how software works started.",
-    changes: [{ kind: "added", text: "First class with distinction" }],
+      "What got me into programming was Google Search: I wanted to know how one search box could connect everything on the web. I finished higher secondary in Physics, Chemistry and Maths with a first-class distinction and chose to study technology.",
+    changes: [{ kind: "added", text: "First class with distinction, PCM" }],
   },
   {
     id: "da-iict",
@@ -126,11 +125,12 @@ export const journey: Chapter[] = [
     title: "B.Tech at DA-IICT",
     place: "DA-IICT, Gandhinagar",
     summary: "Computer science foundations, first full-stack apps, and leading my batch.",
-    // ASSUMED: story wording; add hackathons, Winter of Code and other turning points.
     story:
-      "Four years of computer science foundations: data structures, operating systems, databases, networks, cloud and cryptography. I built my first Django apps here and learned to lead as well as code.",
+      "Four years of computer science foundations: data structures, operating systems, databases, networks, cloud and cryptography. I built my first Django apps here, took part in Hacktoberfest, a summer school and Google Summer of Code, and learned to lead as well as code: as batch representative I took students' concerns to professors and the administration, and I organised college-fest events.",
     changes: [
-      { kind: "led", text: "Batch representative and event coordinator" },
+      { kind: "led", text: "Batch representative: represented students to professors and the administration" },
+      { kind: "led", text: "Organised college-fest events with 10,000+ combined footfall and ₹10 lakh+ in funding" },
+      { kind: "added", text: "Hacktoberfest, a summer school and Google Summer of Code" },
       { kind: "added", text: "Owned deployment for our team's Django course project" },
     ],
     projects: ["srs"],
@@ -177,10 +177,12 @@ export const journey: Chapter[] = [
     title: "Graduated",
     place: "DA-IICT",
     summary: "B.Tech in Information & Technology, first class with distinction.",
-    // ASSUMED: wording. Add your final-year project or thesis if you have one.
     story:
-      "Graduated with a B.Tech in Information & Technology, first class with distinction, with two internships and a set of shipped projects behind me.",
-    changes: [{ kind: "added", text: "B.Tech, first class with distinction" }],
+      "Graduated with a B.Tech in Information & Technology, first class with distinction. My final-year project was an internship at Infoanalytica, on top of earlier internships and a set of shipped projects.",
+    changes: [
+      { kind: "added", text: "B.Tech, first class with distinction" },
+      { kind: "added", text: "Final-year internship at Infoanalytica" },
+    ],
     projects: ["git-path"],
   },
   {
@@ -292,7 +294,6 @@ export const allProjects: Project[] = [
         { name: "Documents", detail: "Regulatory files stored securely in AWS S3." },
       ],
     },
-    // ASSUMED: the problem framing and outcome. Correct them from your experience.
     problem:
       "A semi-government agency had to keep track of land leases, lease holders, environmental clearances and pollution-control-board approvals for mineral extraction. Each has its own documents and expiry dates, and a missed renewal has regulatory consequences.",
     approach: [
@@ -301,7 +302,7 @@ export const allProjects: Project[] = [
       "Tracked expiry dates and status updates for every lease and compliance record, so renewals are visible before they lapse.",
       "Stored regulatory documents in AWS S3 and protected the app with authentication, access control and encrypted credentials.",
     ],
-    outcome: "One place to manage leases and compliance records, with expiry dates tracked instead of chased.",
+    outcome: "The agency's team migrated decades of historical records into the platform and still uses it. It replaced their government document forms and xlsx files, so leases and compliance records live in one place, with expiry dates tracked instead of chased.",
   },
   {
     slug: "srs",
