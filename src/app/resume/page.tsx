@@ -48,8 +48,8 @@ export default function Resume() {
           </a>
         </div>
 
-        <header className="mt-12 border-b-2 border-ink pb-8 print:mt-0 print:pb-4">
-          <h1 className="display text-[clamp(2.75rem,8vw,5rem)] print:text-[34pt]">{profile.name}</h1>
+        <header className="mt-12 border-b-2 border-ink pb-8 print:mt-0 print:pb-3">
+          <h1 className="display text-[clamp(2.75rem,8vw,5rem)] print:text-[30pt]">{profile.name}</h1>
           <p className="mt-4 text-xl print:mt-1 print:text-[12pt]">{profile.role}</p>
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-muted print:mt-1">
             <span>{profile.location}</span>
@@ -64,14 +64,14 @@ export default function Resume() {
               GitHub
             </a>
           </p>
-          <p className="mt-6 max-w-[62ch] text-lg leading-relaxed print:mt-3 print:text-[11pt]">{profile.promise}</p>
+          <p className="mt-6 max-w-[62ch] text-lg leading-relaxed print:mt-2 print:text-[11pt]">{profile.promise}</p>
         </header>
 
         <Block title="Experience">
           {work.map((c) => {
             const studies = (c.caseStudies ?? []).map(bySlug).filter((p) => p !== undefined);
-            // One project: its full bullet list. Several: one line each.
-            const lines = studies.length === 1 ? studies[0].approach : studies.map((p) => `${p.title}: ${p.summary}`);
+            // One project: its résumé bullets (or full list). Several: one line each.
+            const lines = studies.length === 1 ? (studies[0].resume ?? studies[0].approach) : studies.map((p) => `${p.title}: ${p.summary}`);
             return (
               <Entry key={c.id} title={`${c.title}, ${c.place}`} when={c.when}>
                 <ul className="mt-2 grid list-disc gap-1 pl-5 marker:text-muted print:mt-1 print:gap-0">
@@ -129,9 +129,9 @@ export default function Resume() {
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-12 print:mt-4">
+    <section className="mt-12 print:mt-3">
       <h2 className="text-2xl font-semibold tracking-tight print:text-[14pt]">{title}</h2>
-      <div className="mt-5 grid gap-6 print:mt-2 print:gap-2.5">{children}</div>
+      <div className="mt-5 grid gap-6 print:mt-1.5 print:gap-2">{children}</div>
     </section>
   );
 }
