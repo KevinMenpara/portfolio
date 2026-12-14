@@ -104,6 +104,8 @@ export const profile = {
   resumePdf: "resume.pdf",
   /** Privacy-friendly analytics. Set your GoatCounter code (e.g. "kmenpara") to switch it on. */
   analytics: { goatcounter: "kevinmenpara" },
+  /** Buttondown username for the notes newsletter signup. Empty hides the form. */
+  newsletter: { buttondown: "KevinMenpara" },
 };
 
 /* ───────────────────────── Journey ───────────────────────── */

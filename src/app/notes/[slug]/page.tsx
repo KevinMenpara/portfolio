@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
+import { NewsletterForm } from "@/components/NewsletterForm";
 import { SiteHeader } from "@/components/SiteHeader";
 import { profile, siteUrl } from "@/content/profile";
 import { formatDate, getNotes, noteBySlug } from "@/lib/notes";
@@ -63,6 +64,7 @@ export default async function Note({ params }: Params) {
           </Link>
           .
         </p>
+        <NewsletterForm className="mt-10" />
       </main>
       <SiteFooter />
     </>
