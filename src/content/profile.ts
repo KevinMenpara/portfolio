@@ -126,11 +126,11 @@ export const journey: Chapter[] = [
     place: "DA-IICT, Gandhinagar",
     summary: "Computer science foundations, first full-stack apps, and leading my batch.",
     story:
-      "Four years of computer science foundations: data structures, operating systems, databases, networks, cloud and cryptography. I built my first Django apps here, took part in Hacktoberfest, a summer school and Google Summer of Code, and learned to lead as well as code: as batch representative I took students' concerns to professors and the administration, and I organised college-fest events.",
+      "Four years of computer science foundations: data structures, operating systems, databases, networks, cloud and cryptography. I built my first Django apps here, took part in Hacktoberfest and a summer school, applied to Google Summer of Code, and learned to lead as well as code: as batch representative I took students' concerns to professors and the administration, and I organised college-fest events.",
     changes: [
       { kind: "led", text: "Batch representative: represented students to professors and the administration" },
       { kind: "led", text: "Organised college-fest events with 10,000+ combined footfall and ₹10 lakh+ in funding" },
-      { kind: "added", text: "Hacktoberfest, a summer school and Google Summer of Code" },
+      { kind: "added", text: "Hacktoberfest and a summer school" },
       { kind: "added", text: "Owned deployment for our team's Django course project" },
     ],
     projects: ["srs"],
@@ -178,7 +178,7 @@ export const journey: Chapter[] = [
     place: "DA-IICT",
     summary: "B.Tech in Information & Technology, first class with distinction.",
     story:
-      "Graduated with a B.Tech in Information & Technology, first class with distinction. My final-year project was an internship at Infoanalytica, on top of earlier internships and a set of shipped projects.",
+      "Graduated with a B.Tech in Information & Technology, first class with distinction. My final-year project was an internship at Infoanalytica, after two internships: RITAAwards and GeoPanap in 2023, and the error-resolving system in 2024.",
     changes: [
       { kind: "added", text: "B.Tech, first class with distinction" },
       { kind: "added", text: "Final-year internship at Infoanalytica" },
