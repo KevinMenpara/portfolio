@@ -36,10 +36,17 @@ jobs:
       # Print the résumé page to out/resume.pdf so the download always matches the site.
       # Retried: the runner's package mirrors sometimes refuse a download.
       - name: Install Chromium
+        timeout-minutes: 20
         run: |
           for attempt in 1 2 3; do
-            npx playwright install --with-deps chromium && exit 0
-            echo "Install failed (attempt $attempt), retrying in 20s"; sleep 20
+            # A hung mirror shouldn't stall the job: give each attempt 5 minutes.
+            timeout 300 npx playwright install --with-deps chromium && exit 0
+            echo "Install failed (attempt $attempt); clearing apt and retrying in 20s"
+            # timeout stops npx but not the apt-get it started, which keeps the dpkg lock.
+            sudo pkill -9 -f 'apt-get|dpkg' || true
+            sudo rm -f /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock /var/cache/apt/archives/lock /var/lib/apt/lists/lock
+            sudo dpkg --configure -a || true
+            sleep 20
           done
           exit 1
       - run: node scripts/resume-pdf.mjs
