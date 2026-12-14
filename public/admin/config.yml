@@ -6,9 +6,9 @@ backend:
   name: github
   repo: KevinMenpara/portfolio
   branch: main
-  # GitHub sign-in through the Sveltia CMS Authenticator (Cloudflare Worker).
-  # Set to the Worker's URL once it's deployed; until then, "Sign In with Token" works.
-  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+  # GitHub sign-in through the Sveltia CMS Authenticator (Cloudflare Worker,
+  # GitHub App installed on this repository only; ALLOWED_DOMAINS=kevinmenpara.com).
+  base_url: https://sveltia-cms-auth.kevinmenpara2208.workers.dev
   commit_messages:
     create: "Create {{collection}} “{{slug}}”"
     update: "Update {{collection}} “{{slug}}”"

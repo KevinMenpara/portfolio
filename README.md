@@ -37,7 +37,7 @@ Notes can be written and edited in [Sveltia CMS](https://sveltiacms.app/) at **h
 
 - **Draft** keeps a note off the site; a **future date** schedules it (the deploy workflow also runs daily at 06:05 IST).
 - Drafts and scheduled notes can be checked at `/notes/preview/<slug>/` (unlisted, noindex).
-- GitHub sign-in goes through the [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) on Cloudflare Workers, set as `base_url` in the config. Without it, use "Sign In with Token" with a fine-grained token limited to this repository.
+- GitHub sign-in goes through the [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) on Cloudflare Workers (`https://sveltia-cms-auth.kevinmenpara2208.workers.dev`, the `base_url` in the config), with a GitHub App installed on this repository only. "Sign In with Token" still works as a fallback.
 
 ## Switches in `profile.ts`
 
