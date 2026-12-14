@@ -243,7 +243,7 @@ export const allProjects: Project[] = [
   {
     slug: "rita-awards",
     kind: "work",
-    company: "Rovren Technology",
+    company: "Improwised Technology, with Rovren",
     color: "main",
     title: "RITAAwards registration",
     year: "2023",
