@@ -40,10 +40,10 @@ What Claude has built, and what only Kevin can do. Last updated 13 Dec 2026.
 - [x] **Green-lens:** left as is, a one-time prototype (decided 13 Dec 2026).
 
 ### Content (biggest impact on the portfolio)
-- [ ] **Replace the `ASSUMED` lines** in `src/content/profile.ts`, starting with the "Now" chapter's role and availability.
+- [x] **`ASSUMED` lines** replaced with the real story (school, DA-IICT, graduation, GeoPanap, ERS, Placebook, services).
 - [x] **GeoPanap** confirmed: built at Improwised (affiliated with Rovren) in 2023. **ERS** case study rewritten from the real story (2024).
 - [x] Placebook's course named; freelance services now include "Measuring AI in your operations".
-- [ ] **Testimonials** from your Improwised and Rovren leads.
+- [x] **Testimonials:** not possible to get; the section stays hidden (it appears only once it has entries).
 - [x] **RITAAwards demo video** can't be shown; the case study has a written walkthrough of how a company applies instead (from the RITA-India code).
 - [ ] **First note** (400–800 words), e.g. on the error-resolving system or on building OCOS. Add it as `content/notes/<name>.md` (format in `content/notes/README.md`) or send Claude the text.
 
