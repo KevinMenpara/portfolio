@@ -6,6 +6,7 @@
  * Every page must load with status 200, render an <h1>, produce no console
  * errors or failed same-site requests, and not scroll sideways on a phone.
  * Every internal link must point at a page or file that exists.
+ * The résumé must print to a single A4 page (it becomes the downloadable PDF).
  */
 import { createServer } from "node:http";
 import { readFile, readdir, stat } from "node:fs/promises";
@@ -94,10 +95,23 @@ for (const href of links) {
   if (href && !(await resolveFile(href))) failures.push(`broken internal link: ${href}`);
 }
 
+// The résumé PDF is printed from /resume/ at deploy (scripts/resume-pdf.mjs): keep it to one page.
+{
+  const page = await browser.newPage();
+  await page.route("https://gc.zgo.at/**", (route) => route.abort());
+  await page.goto(BASE + "/resume/", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.emulateMedia({ media: "print", colorScheme: "light" });
+  const pdf = await page.pdf({ format: "A4", printBackground: true, preferCSSPageSize: true });
+  const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+  if (pages !== 1) failures.push(`résumé prints to ${pages} pages; keep it to one A4 page (shorten text or tighten print spacing)`);
+  await page.close();
+}
+
 await browser.close();
 server.close();
 
-console.log(`Checked ${paths.length} pages at 2 sizes and ${links.size} internal links.`);
+console.log(`Checked ${paths.length} pages at 2 sizes, ${links.size} internal links and the one-page résumé.`);
 if (failures.length) {
   console.error(failures.map((f) => `✗ ${f}`).join("\n"));
   process.exit(1);

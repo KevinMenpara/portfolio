@@ -69,6 +69,8 @@ export type Project = {
   /** Case-study page. */
   problem: string;
   approach: string[];
+  /** Short bullets for the résumé when this is a chapter's only project (else `approach`). Keeps the PDF to one page. */
+  resume?: string[];
   outcome: string;
 };
 
@@ -238,6 +240,11 @@ export const allProjects: Project[] = [
       "In 2024 it started on Mistral, then moved to Llama, and later to a fine-tuned, quantized Llama 3 8B run in-house, because cloud providers' rate limits capped throughput and RAG over the cheat sheets used many tokens per call.",
       "Model traffic went through an LLM proxy, and Outlines kept the model's answers in a predictable, structured shape.",
       "Put a message queue between alert intake and analysis, so bursts of alerts were never dropped.",
+    ],
+    resume: [
+      "Built an LLM system for Kubernetes alerts: groups related alerts, finds root causes with RAG over past incidents and cheat sheets, fixes safe errors through allow-listed connectors, and escalates risky ones to DevOps on Slack.",
+      "Moved from Mistral to Llama, then a fine-tuned, quantized Llama 3 8B in-house to beat cloud rate limits and RAG token costs.",
+      "On about 3,000 failing test environments: 34% faster than DevOps engineers, and 70% higher on a combined reliability score of about 10 KPIs.",
     ],
     outcome:
       "Measured on a test suite of about 3,000 failing sandbox environments, each with an exhaustive list of valid solutions, and compared with DevOps engineers: ERS was 34% faster from incident to a fix, or to a clear report for a human, and 70% more reliable on a combined score of about 10 KPIs, including sorting accuracy, root-cause identification, fix accuracy, speed, accuracy of findings on escalation, and the share of errors solved without a human. Each stage was scored right or wrong against the valid solutions, and the stage results were combined into the final score.",
