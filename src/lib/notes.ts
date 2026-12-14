@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
+import { parse as parseYaml } from "yaml";
 
 /** A note written as Markdown in content/notes/ (see the README there). */
 export type SiteNote = {
@@ -10,49 +11,76 @@ export type SiteNote = {
   summary: string;
   html: string;
   readingMinutes: number;
+  draft: boolean;
 };
 
 const DIR = path.join(process.cwd(), "content", "notes");
 
-/** Split a "---" header block from the Markdown body. */
-function parse(source: string) {
-  const match = source.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  if (!match) return { meta: {} as Record<string, string>, body: source };
-  const meta: Record<string, string> = {};
-  for (const line of match[1].split("\n")) {
-    const i = line.indexOf(":");
-    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/^["']|["']$/g, "");
-  }
-  return { meta, body: match[2] };
+/** Notes go live on their date in this time zone (the site's daily rebuild publishes them). */
+const TIME_ZONE = "Asia/Kolkata";
+
+/** Today's date as YYYY-MM-DD in TIME_ZONE. */
+export function today() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 }
 
-/** Published notes, newest first. Read once per build. */
-export function getNotes(): SiteNote[] {
+/** Split the "---" YAML header (written by hand or by the CMS) from the Markdown body. */
+function parse(source: string, file: string) {
+  const match = source.replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!match) return { meta: {} as Record<string, unknown>, body: source };
+  let meta: unknown;
+  try {
+    meta = parseYaml(match[1]);
+  } catch (e) {
+    throw new Error(`content/notes/${file}: the header isn't valid YAML (${(e as Error).message}).`);
+  }
+  return { meta: (meta ?? {}) as Record<string, unknown>, body: match[2] };
+}
+
+/** A YAML date may come back as a string or, if unquoted with a time, a Date. */
+function toDate(value: unknown) {
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  return String(value ?? "").slice(0, 10);
+}
+
+/** Every note in the folder, drafts and future-dated ones included, newest first. */
+export function getAllNotes(): SiteNote[] {
   if (!fs.existsSync(DIR)) return [];
   return fs
     .readdirSync(DIR)
     .filter((f) => f.endsWith(".md") && f.toLowerCase() !== "readme.md")
     .map((file) => {
-      const { meta, body } = parse(fs.readFileSync(path.join(DIR, file), "utf8"));
-      if (!meta.title || !meta.date) throw new Error(`content/notes/${file} needs a title and a date in its header.`);
+      const { meta, body } = parse(fs.readFileSync(path.join(DIR, file), "utf8"), file);
+      const date = toDate(meta.date);
+      if (!meta.title || !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`content/notes/${file} needs a title and a date (YYYY-MM-DD) in its header.`);
       return {
-        meta,
-        note: {
-          slug: file.replace(/\.md$/, ""),
-          title: meta.title,
-          date: meta.date,
-          summary: meta.summary ?? "",
-          html: marked.parse(body, { async: false }) as string,
-          readingMinutes: Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 220)),
-        },
+        slug: file.replace(/\.md$/, ""),
+        title: String(meta.title),
+        date,
+        summary: meta.summary ? String(meta.summary) : "",
+        html: marked.parse(body, { async: false }) as string,
+        readingMinutes: Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 220)),
+        draft: meta.draft === true || meta.draft === "true",
       };
     })
-    .filter(({ meta }) => meta.draft !== "true")
-    .map(({ note }) => note)
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/** Live on the site: not a draft, and dated today or earlier. */
+export const isPublished = (n: SiteNote) => !n.draft && n.date <= today();
+
+/** Published notes, newest first. */
+export function getNotes(): SiteNote[] {
+  return getAllNotes().filter(isPublished);
+}
+
+/** Drafts and scheduled notes, which get unlisted preview pages. */
+export function getUnpublishedNotes(): SiteNote[] {
+  return getAllNotes().filter((n) => !isPublished(n));
+}
+
 export const noteBySlug = (slug: string) => getNotes().find((n) => n.slug === slug);
+export const unpublishedNoteBySlug = (slug: string) => getUnpublishedNotes().find((n) => n.slug === slug);
 
 export function formatDate(date: string) {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

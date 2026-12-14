@@ -44,7 +44,8 @@ async function pages(dir = OUT) {
   const found = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
-    if (entry.isDirectory() && !entry.name.startsWith("_")) found.push(...(await pages(full)));
+    // admin/ is the CMS (loaded from a CDN, no site layout), not a site page.
+    if (entry.isDirectory() && !entry.name.startsWith("_") && !(dir === OUT && entry.name === "admin")) found.push(...(await pages(full)));
     else if (entry.name === "index.html") found.push("/" + relative(OUT, dir) + (dir === OUT ? "" : "/"));
   }
   return found.map((p) => p.replace(/\/+/g, "/"));

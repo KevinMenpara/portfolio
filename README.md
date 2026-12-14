@@ -31,6 +31,14 @@ Placeholder text written during the redesign is marked `ASSUMED`; search for it 
 
 Project screenshots go in `src/assets/projects/` (WebP, ~1200px wide) and are imported at the top of `profile.ts`. Notes are Markdown files in `content/notes/` (format in `content/notes/README.md`).
 
+### Notes CMS
+
+Notes can be written and edited in [Sveltia CMS](https://sveltiacms.app/) at **https://kevinmenpara.com/admin/** (config: `public/admin/config.yml`). Sign in with GitHub; saving commits to `main`, which runs the checks and redeploys. Images uploaded there go to `public/media/` and are served at `/media/`.
+
+- **Draft** keeps a note off the site; a **future date** schedules it (the deploy workflow also runs daily at 06:05 IST).
+- Drafts and scheduled notes can be checked at `/notes/preview/<slug>/` (unlisted, noindex).
+- GitHub sign-in goes through the [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) on Cloudflare Workers, set as `base_url` in the config. Without it, use "Sign In with Token" with a fine-grained token limited to this repository.
+
 ## Switches in `profile.ts`
 
 | Setting | What it does |
@@ -76,6 +84,6 @@ tests/            smoke.mjs: every page at desktop and phone size
 ## Automation
 
 - `.github/workflows/checks.yml` runs on every push and pull request: build, type check, smoke test (`tests/smoke.mjs`) and Lighthouse minimums (`lighthouserc.json`).
-- `.github/workflows/deploy.yml` builds on every push to `main`, generates the résumé PDF and publishes `out/` to GitHub Pages. The base path and site address come from the Pages settings, so the custom domain needs no code change.
+- `.github/workflows/deploy.yml` builds on every push to `main` and every morning at 06:05 IST (to publish scheduled notes), generates the résumé PDF and publishes `out/` to GitHub Pages. The base path and site address come from the Pages settings, so the custom domain needs no code change.
 - `.github/workflows/links.yml` checks every link on the site weekly.
 - `.github/dependabot.yml` opens one grouped update PR a month for npm (minor and patch) and one for GitHub Actions. Actions are pinned to exact commits.

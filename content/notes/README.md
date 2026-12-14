@@ -16,6 +16,15 @@ Your note starts here. Use ## for headings, `code`, fenced code blocks,
 lists, links and images as usual.
 ```
 
-Add `draft: true` to the header to keep a note off the site while you write it.
+The easiest way to add or edit a note is the CMS at https://kevinmenpara.com/admin/
+(it writes this same format). The header is YAML, so quote values when in doubt.
+
+- **Draft:** add `draft: true` to keep a note off the site while you write it.
+- **Scheduled:** a note with a future `date` stays off the site until that date
+  (India time). The site rebuilds every morning at 06:05 IST, so it goes live then.
+- **Preview:** drafts and scheduled notes are built at `/notes/preview/<file-name>/`,
+  unlisted and marked noindex, so you can check them before they go live. The
+  Markdown is in this public repository, so a preview is not a secret.
+
 The Notes page, the header link and the "Like to read?" route appear as soon as
 the first published note exists.
