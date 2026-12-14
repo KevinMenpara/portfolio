@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   title: { default: title, template: `%s | ${profile.name}` },
   description: profile.promise,
   authors: [{ name: profile.name }],
+  // RSS feed of the notes, discoverable from every page's head.
+  alternates: { types: { "application/rss+xml": [{ url: "notes/rss.xml", title: `Notes by ${profile.name}` }] } },
   openGraph: {
     title,
     description: profile.promise,
