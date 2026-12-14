@@ -36,9 +36,11 @@ jobs:
       # Print the résumé page to out/resume.pdf so the download always matches the site.
       # Retried: the runner's package mirrors sometimes refuse a download.
       - name: Install Chromium
+        timeout-minutes: 20
         run: |
           for attempt in 1 2 3; do
-            npx playwright install --with-deps chromium && exit 0
+            # A hung mirror shouldn't stall the job: give each attempt 5 minutes.
+            timeout 300 npx playwright install --with-deps chromium && exit 0
             echo "Install failed (attempt $attempt), retrying in 20s"; sleep 20
           done
           exit 1
