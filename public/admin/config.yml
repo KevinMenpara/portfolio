@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Sveltia CMS for kevinmenpara.com. Saving commits to main, which runs the
+# checks and redeploys the site (about 2 minutes).
+
+backend:
+  name: github
+  repo: KevinMenpara/portfolio
+  branch: main
+  # GitHub sign-in through the Sveltia CMS Authenticator (Cloudflare Worker).
+  # Set to the Worker's URL once it's deployed; until then, "Sign In with Token" works.
+  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+  commit_messages:
+    create: "Create {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Delete {{collection}} “{{slug}}”"
+    uploadMedia: "Upload “{{path}}”"
+    deleteMedia: "Delete “{{path}}”"
+
+site_url: https://kevinmenpara.com
+display_url: https://kevinmenpara.com
+
+# Images uploaded in notes: stored in public/media, served at /media.
+media_folder: public/media
+public_folder: /media
+
+collections:
+  - name: notes
+    label: Notes
+    label_singular: Note
+    description: >-
+      Paste a note's Markdown, fill in the header fields, and save. A note goes
+      live on its date (the site rebuilds every morning); tick Draft to keep it
+      off the site. Unpublished notes can be checked at /notes/preview/<slug>/.
+    folder: content/notes
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    # README.md in the folder explains the format; it isn't a note.
+    filter: { field: title, pattern: ".+" }
+    sortable_fields: [date, title]
+    preview_path: "notes/{{slug}}/"
+    summary: "{{title}} · {{date}}{{draft | ternary(' · draft', '')}}"
+    fields:
+      - { label: Title, name: title, widget: string, hint: "Clear and specific, under 70 characters.", pattern: ['^.{1,70}$', "Keep the title under 70 characters."] }
+      - { label: Date, name: date, widget: datetime, type: date, default: "{{now}}", hint: "The note goes live on this date (India time). A future date schedules it." }
+      - { label: Summary, name: summary, widget: text, hint: "One or two sentences for the notes list and link previews.", pattern: ['^[\s\S]{1,220}$', "Keep the summary under 220 characters."] }
+      - { label: Draft, name: draft, widget: boolean, default: false, required: false, hint: "Ticked: kept off the site. Preview it at /notes/preview/<slug>/." }
+      - { label: Body, name: body, widget: markdown }

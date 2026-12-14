@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild at 06:05 India time, so scheduled notes go live on their date.
+  schedule:
+    - cron: "35 0 * * *"
 
 permissions:
   contents: read
