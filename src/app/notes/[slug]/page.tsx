@@ -19,7 +19,14 @@ type Params = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const note = noteBySlug((await params).slug);
-  return note ? { title: note.title, description: note.summary, openGraph: { type: "article", publishedTime: note.date } } : {};
+  if (!note) return {};
+  const image = { url: `notes/${note.slug}/og.png`, width: 1200, height: 630, alt: note.title };
+  return {
+    title: note.title,
+    description: note.summary,
+    openGraph: { title: note.title, description: note.summary, type: "article", publishedTime: note.date, images: [image] },
+    twitter: { card: "summary_large_image", title: note.title, description: note.summary, images: [image.url] },
+  };
 }
 
 export default async function Note({ params }: Params) {
@@ -35,6 +42,7 @@ export default async function Note({ params }: Params) {
           description: note.summary,
           datePublished: note.date,
           url: `${siteUrl}/notes/${note.slug}/`,
+          image: `${siteUrl}/notes/${note.slug}/og.png`,
           author: { "@type": "Person", "@id": `${siteUrl}/#person`, name: profile.name },
         }}
       />
