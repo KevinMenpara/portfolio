@@ -47,3 +47,201 @@ collections:
       - { label: Summary, name: summary, widget: text, hint: "One or two sentences for the notes list and link previews.", pattern: ['^[\s\S]{1,220}$', "Keep the summary under 220 characters."] }
       - { label: Draft, name: draft, widget: boolean, default: false, required: false, hint: "Ticked: kept off the site. Preview it at /notes/preview/<slug>/." }
       - { label: Body, name: body, widget: markdown }
+
+  # Profile content: JSON files in content/site/, read by src/content/profile.ts.
+  # The build checks them and stops with a clear message if something is wrong
+  # (a missing title, an unknown colour, a case study that doesn't exist).
+  - name: site
+    label: Site content
+    description: Your details, journey, projects and case studies, services, education and skills.
+    files:
+      - name: profile
+        label: Profile and settings
+        file: content/site/profile.json
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Role, name: role, widget: string }
+          - { label: Positioning line, name: promise, widget: text, hint: "Shown under your name on the home page, in search results and link previews." }
+          - { label: Location, name: location, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: Phone, name: phone, widget: string, required: false }
+          - { label: Show phone number, name: showPhone, widget: boolean, default: true, required: false }
+          - { label: Résumé on Google Drive, name: resumeUrl, widget: string, required: false }
+          - label: Social links
+            name: socials
+            widget: object
+            fields:
+              - { label: GitHub, name: github, widget: string }
+              - { label: LinkedIn, name: linkedin, widget: string }
+          - { label: Contact form endpoint (Formspree), name: contactEndpoint, widget: string, required: false, hint: "Empty: the contact form opens the visitor's email app." }
+          - { label: Résumé PDF file name, name: resumePdf, widget: string, required: false, hint: "Generated on every deploy; leave as resume.pdf." }
+          - label: Analytics
+            name: analytics
+            widget: object
+            fields:
+              - { label: GoatCounter code, name: goatcounter, widget: string, required: false, hint: "Empty switches analytics off." }
+          - label: Newsletter
+            name: newsletter
+            widget: object
+            fields:
+              - { label: Buttondown username, name: buttondown, widget: string, required: false, hint: "Empty hides the signup form." }
+
+      - name: journey
+        label: Journey (chapters)
+        file: content/site/journey.json
+        fields:
+          - label: Chapters
+            name: chapters
+            label_singular: Chapter
+            widget: list
+            hint: "In order, oldest first. Drag to reorder."
+            summary: "{{fields.year}} · {{fields.title}} · {{fields.place}}"
+            fields:
+              - { label: ID, name: id, widget: string, hint: "Short, unique, lowercase (e.g. improwised)." }
+              - { label: Year label, name: year, widget: string, hint: "The big label on the journey: a year or Now." }
+              - { label: Dates, name: when, widget: string, hint: "e.g. May – Jul 2024" }
+              - { label: Title, name: title, widget: string }
+              - { label: Place, name: place, widget: string }
+              - { label: Summary, name: summary, widget: text, hint: "One line shown before the chapter is expanded." }
+              - { label: Story, name: story, widget: text }
+              - label: Highlights
+                name: changes
+                label_singular: Highlight
+                widget: list
+                required: false
+                summary: "{{fields.kind}}: {{fields.text}}"
+                fields:
+                  - { label: Kind, name: kind, widget: select, options: [added, faster, safer, steadier, led] }
+                  - { label: Text, name: text, widget: string }
+              - label: Standout figure
+                name: metric
+                widget: object
+                required: false
+                hint: "Optional, e.g. 34% / faster than DevOps engineers. Leave the value empty for none."
+                fields:
+                  - { label: Value, name: value, widget: string, required: false }
+                  - { label: Label, name: label, widget: string, required: false }
+              - { label: Case studies (work project slugs), name: caseStudies, widget: list, required: false, field: { label: Slug, name: slug, widget: string } }
+              - { label: Side projects (personal project slugs), name: projects, widget: list, required: false, field: { label: Slug, name: slug, widget: string } }
+              - label: Buttons
+                name: links
+                label_singular: Button
+                widget: list
+                required: false
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: Link, name: href, widget: string }
+
+      - name: projects
+        label: Projects and case studies
+        file: content/site/projects.json
+        fields:
+          - label: Projects
+            name: projects
+            label_singular: Project
+            widget: list
+            summary: "{{fields.title}} · {{fields.kind}} · {{fields.year}}"
+            fields:
+              - { label: Slug, name: slug, widget: string, hint: "The address: /work/<slug>/. Lowercase letters, digits and hyphens.", pattern: ['^[a-z0-9-]+$', "Use lowercase letters, digits and hyphens only."] }
+              - { label: Kind, name: kind, widget: select, options: [{ label: "Work (on the main line, at a company)", value: work }, { label: "Personal (a side branch)", value: personal }] }
+              - { label: Company, name: company, widget: string, required: false, hint: "Work projects only." }
+              - { label: Team, name: team, widget: string, required: false, hint: "For team projects: the team and your part in it." }
+              - { label: Title, name: title, widget: string }
+              - { label: Short label, name: short, widget: string, required: false, hint: "For buttons, when the title is long." }
+              - { label: Year, name: year, widget: string }
+              - { label: Branch colour, name: color, widget: select, options: [main, blue, green, amber, violet, rose] }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Built with, name: stack, widget: list, field: { label: Technology, name: item, widget: string } }
+              - { label: Screenshot, name: image, widget: select, required: false, options: [srs, placebook, payme], hint: "Images in src/assets/projects/. A new one needs a small code change." }
+              - { label: Live app link, name: live, widget: string, required: false }
+              - { label: Source code link, name: source, widget: string, required: false }
+              - label: Demo login
+                name: demo
+                widget: object
+                required: false
+                hint: "Shown on the case study. Leave the email empty for none."
+                fields:
+                  - { label: Email, name: email, widget: string, required: false }
+                  - { label: Password, name: password, widget: string, required: false }
+                  - { label: Note, name: note, widget: string, required: false }
+              - { label: Hidden, name: hidden, widget: boolean, default: false, required: false, hint: "Keeps the project here but off the site." }
+              - { label: The problem, name: problem, widget: text }
+              - { label: What I built, name: approach, widget: list, field: { label: Point, name: item, widget: text } }
+              - { label: Résumé bullets, name: resume, widget: list, required: false, hint: "Optional short version for the one-page résumé.", field: { label: Bullet, name: item, widget: text } }
+              - { label: Outcome, name: outcome, widget: text }
+              - label: Diagram
+                name: diagram
+                widget: object
+                required: false
+                hint: "Optional numbered walkthrough on the case study. No steps: no diagram."
+                fields:
+                  - { label: Title, name: title, widget: string, required: false }
+                  - label: Steps
+                    name: steps
+                    label_singular: Step
+                    widget: list
+                    required: false
+                    summary: "{{fields.name}}"
+                    fields:
+                      - { label: Name, name: name, widget: string }
+                      - { label: Detail, name: detail, widget: text }
+                      - { label: Unconfirmed, name: assumed, widget: boolean, default: false, required: false }
+
+      - name: services
+        label: Services
+        file: content/site/services.json
+        fields:
+          - label: Services
+            name: services
+            label_singular: Service
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: body, widget: text }
+              - { label: Tools, name: stack, widget: list, field: { label: Tool, name: item, widget: string } }
+
+      - name: education
+        label: Education
+        file: content/site/education.json
+        fields:
+          - label: Education
+            name: education
+            label_singular: Entry
+            widget: list
+            summary: "{{fields.title}} · {{fields.when}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Place, name: place, widget: string }
+              - { label: Dates, name: when, widget: string }
+              - { label: Detail, name: detail, widget: string }
+
+      - name: skills
+        label: Skills
+        file: content/site/skills.json
+        fields:
+          - label: Groups
+            name: groups
+            label_singular: Group
+            widget: list
+            summary: "{{fields.group}}"
+            fields:
+              - { label: Group, name: group, widget: string }
+              - { label: Skills, name: items, widget: list, field: { label: Skill, name: item, widget: string } }
+
+      - name: testimonials
+        label: Testimonials
+        file: content/site/testimonials.json
+        fields:
+          - label: Testimonials
+            name: testimonials
+            label_singular: Testimonial
+            widget: list
+            required: false
+            hint: "The section appears on the home page once there is at least one."
+            summary: "{{fields.name}}, {{fields.company}}"
+            fields:
+              - { label: Quote, name: quote, widget: text }
+              - { label: Name, name: name, widget: string }
+              - { label: Role, name: role, widget: string }
+              - { label: Company, name: company, widget: string }

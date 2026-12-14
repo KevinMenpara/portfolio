@@ -1,0 +1,16 @@
+{
+  "education": [
+    {
+      "title": "B.Tech in Information & Technology",
+      "place": "DA-IICT, Gandhinagar",
+      "when": "2021 – 2025",
+      "detail": "First class with distinction. Batch representative and event coordinator."
+    },
+    {
+      "title": "Higher secondary",
+      "place": "Lotus High School",
+      "when": "2019 – 2021",
+      "detail": "First class with distinction."
+    }
+  ]
+}

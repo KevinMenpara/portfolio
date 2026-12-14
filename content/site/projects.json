@@ -1,0 +1,304 @@
+{
+  "projects": [
+    {
+      "slug": "ers",
+      "kind": "work",
+      "company": "Improwised Technology",
+      "color": "main",
+      "title": "Error-resolving system",
+      "year": "2024",
+      "summary": "Finds the root cause of Kubernetes errors and fixes the safe ones itself: 34% faster than DevOps engineers on a 3,000-environment test suite.",
+      "stack": [
+        "Python",
+        "Llama 3",
+        "Mistral",
+        "RAG",
+        "Outlines",
+        "Robusta",
+        "Slack",
+        "Message queue",
+        "Kubernetes"
+      ],
+      "diagram": {
+        "title": "How an error gets resolved",
+        "steps": [
+          {
+            "name": "Robusta alerts",
+            "detail": "Kubernetes errors from many projects, about 50 a day each, sent to Slack."
+          },
+          {
+            "name": "Message queue",
+            "detail": "Decouples alert intake from analysis, so bursts don't drop errors."
+          },
+          {
+            "name": "Sort and group",
+            "detail": "Alerts are sorted across projects, and ones with a shared cause are grouped."
+          },
+          {
+            "name": "Extract key lines",
+            "detail": "Templated Python scripts and prompts pull the key lines from long multi-service logs."
+          },
+          {
+            "name": "Find the root cause",
+            "detail": "RAG over past incidents and community error-fixing cheat sheets, with few-shot prompts per error class."
+          },
+          {
+            "name": "Flag the error",
+            "detail": "Each error is marked solvable by the AI, or risky."
+          },
+          {
+            "name": "Fix through connectors",
+            "detail": "Solvable errors are fixed with recovery commands on production; only pre-approved commands get through."
+          },
+          {
+            "name": "Escalate on Slack",
+            "detail": "Risky errors go to DevOps with the AI's findings and proposed approach."
+          }
+        ]
+      },
+      "problem": "Teams at Improwised ran many projects, each producing around 50 error alerts a day through Robusta into Slack. Errors came from application code or infrastructure, often 20 services failed at once with long, complex logs, and fixing one error often created five more. Root-cause analysis by a DevOps engineer took from 3 hours to a few days, and getting it right on time mattered for SLAs and contracts.",
+      "approach": [
+        "Sorted incoming alerts across projects and grouped the ones with a shared cause, so one root cause meant one investigation.",
+        "Found the root cause with retrieval-augmented generation (RAG) over past incidents and community-written error-fixing cheat sheets, plus few-shot prompts for each error class.",
+        "Flagged every error. Solvable ones the AI fixed itself, running recovery commands on production through connectors (similar to MCP today). Risky ones, such as scaling resources or restarting or destroying clusters, went to DevOps on Slack with the AI's findings and proposed approach.",
+        "Guardrails in the connector layer: allow and deny lists of commands, like permissions and hooks, so only pre-approved commands could reach production.",
+        "Managed context for Llama 3 8B's 8k-token window with a templated library of Python scripts and prompts that extracted the key lines from long multi-service logs.",
+        "In 2024 it started on Mistral, then moved to Llama, and later to a fine-tuned, quantized Llama 3 8B run in-house, because cloud providers' rate limits capped throughput and RAG over the cheat sheets used many tokens per call.",
+        "Model traffic went through an LLM proxy, and Outlines kept the model's answers in a predictable, structured shape.",
+        "Put a message queue between alert intake and analysis, so bursts of alerts were never dropped."
+      ],
+      "resume": [
+        "Built an LLM system for Kubernetes alerts: groups related alerts, finds root causes with RAG over past incidents and cheat sheets, fixes safe errors through allow-listed connectors, and escalates risky ones to DevOps on Slack.",
+        "Moved from Mistral to Llama, then a fine-tuned, quantized Llama 3 8B in-house to beat cloud rate limits and RAG token costs.",
+        "On about 3,000 failing test environments: 34% faster than DevOps engineers, and 70% higher on a combined reliability score of about 10 KPIs."
+      ],
+      "outcome": "Measured on a test suite of about 3,000 failing sandbox environments, each with an exhaustive list of valid solutions, and compared with DevOps engineers: ERS was 34% faster from incident to a fix, or to a clear report for a human, and 70% more reliable on a combined score of about 10 KPIs, including sorting accuracy, root-cause identification, fix accuracy, speed, accuracy of findings on escalation, and the share of errors solved without a human. Each stage was scored right or wrong against the valid solutions, and the stage results were combined into the final score."
+    },
+    {
+      "slug": "rita-awards",
+      "kind": "work",
+      "company": "Improwised Technology, with Rovren",
+      "color": "main",
+      "title": "RITAAwards registration",
+      "year": "2023",
+      "summary": "A secure registration and verification platform for an awards programme, used by 1,000+ people.",
+      "stack": [
+        "ToolJet",
+        "PostgreSQL",
+        "AWS S3",
+        "SMTP",
+        "AES-256"
+      ],
+      "diagram": {
+        "title": "How a company applies",
+        "steps": [
+          {
+            "name": "Sign up",
+            "detail": "The company registers with an email and password; the email format is checked."
+          },
+          {
+            "name": "Verify email",
+            "detail": "A verification email goes out over SMTP; login stays blocked until it's confirmed."
+          },
+          {
+            "name": "Company profile",
+            "detail": "Company name, owner, contact number, address, company type and website."
+          },
+          {
+            "name": "Choose awards",
+            "detail": "The company applies for at least five award categories."
+          },
+          {
+            "name": "Answer questions",
+            "detail": "The questions for each chosen award load from PostgreSQL."
+          },
+          {
+            "name": "Upload documents",
+            "detail": "Supporting documents are stored in AWS S3."
+          },
+          {
+            "name": "Submit",
+            "detail": "Answers are saved per award and the company sees a confirmation page."
+          },
+          {
+            "name": "Admin review",
+            "detail": "Admins verify each company, judge whether it fits each award, and manage awards, questions and admin roles."
+          }
+        ]
+      },
+      "problem": "The Rajkot Information Technology Association (RITA) needed one place for 500+ IT companies across Saurashtra to apply for its 2023 awards: verified sign-ups, company details, answers for each award, supporting documents, and a way for admins to review and judge every entry.",
+      "approach": [
+        "Built the RITAAwards registration system with ToolJet, storing uploads in AWS S3 and sending verification through SMTP.",
+        "Encrypted sensitive data with AES-256, reducing data-breach risk by 95%.",
+        "Created an admin interface so the organisers could review registrations and handle administrative tasks."
+      ],
+      "outcome": "A reliable, private registration process that handled 1,000+ users and made the organisers' work faster."
+    },
+    {
+      "slug": "geopanap",
+      "kind": "work",
+      "company": "Improwised Technology, with Rovren",
+      "color": "main",
+      "title": "GeoPanap",
+      "year": "2023",
+      "summary": "A land-lease and environmental-compliance platform for a semi-government agency in the mining sector.",
+      "stack": [
+        "ToolJet",
+        "PostgreSQL",
+        "PostgREST",
+        "AWS S3",
+        "Docker",
+        "sql-migrate"
+      ],
+      "diagram": {
+        "title": "What the platform tracks",
+        "steps": [
+          {
+            "name": "Customers",
+            "detail": "Lease holders and their contact details, linked to their leases."
+          },
+          {
+            "name": "Leases",
+            "detail": "Land lease agreements with survey details and expiry dates."
+          },
+          {
+            "name": "Minerals",
+            "detail": "The minerals each lease covers for exploration and extraction."
+          },
+          {
+            "name": "Environmental clearance",
+            "detail": "Clearance records with status updates and expiry dates."
+          },
+          {
+            "name": "GPCB records",
+            "detail": "Pollution-control-board documentation and approval status."
+          },
+          {
+            "name": "Documents",
+            "detail": "Regulatory files stored securely in AWS S3."
+          }
+        ]
+      },
+      "problem": "A semi-government agency had to keep track of land leases, lease holders, environmental clearances and pollution-control-board approvals for mineral extraction. Each has its own documents and expiry dates, and a missed renewal has regulatory consequences.",
+      "approach": [
+        "Designed the PostgreSQL schema for customers, leases, minerals, environmental clearance (EC) and GPCB records, with versioned migrations run through sql-migrate in Docker.",
+        "Exposed the database through a PostgREST API and built the desktop and mobile interfaces in ToolJet.",
+        "Tracked expiry dates and status updates for every lease and compliance record, so renewals are visible before they lapse.",
+        "Stored regulatory documents in AWS S3 and protected the app with authentication, access control and encrypted credentials."
+      ],
+      "outcome": "The agency's team migrated decades of historical records into the platform and still uses it. It replaced their government document forms and xlsx files, so leases and compliance records live in one place, with expiry dates tracked instead of chased."
+    },
+    {
+      "slug": "srs",
+      "kind": "personal",
+      "color": "blue",
+      "title": "Student Registration System",
+      "year": "2024",
+      "team": "Team of five, IT314 Software Development course at DA-IICT. I owned deployment.",
+      "summary": "A team-built Django system for college registration and online-exam verification. I owned deployment.",
+      "stack": [
+        "Python",
+        "Django",
+        "GitHub Actions",
+        "Heroku"
+      ],
+      "image": "srs",
+      "live": "https://srs.kevinmenpara.com/",
+      "short": "SRS",
+      "source": "https://github.com/KevinMenpara/Student-Registration-System",
+      "demo": {
+        "email": "student@demo.test",
+        "password": "DemoStudent2026",
+        "note": "Hosted on Render's free tier: the first visit can take up to a minute to wake the app."
+      },
+      "problem": "Colleges running online exams need to register applicants, verify who they are, and run the test, without juggling spreadsheets and email threads.",
+      "approach": [
+        "Built by a team of five for the IT314 Software Development course, from requirements and use cases through to a working app.",
+        "The app covers registration, email OTP verification, applications, deadlines, exam questions and results.",
+        "My part was getting it to production: I set up the GitHub Actions workflow for the Django app, prepared the production settings, and deployed it to Heroku."
+      ],
+      "outcome": "A working registration and exam system shipped by the team, and my first experience taking a team project to production."
+    },
+    {
+      "slug": "placebook",
+      "kind": "personal",
+      "color": "green",
+      "title": "Placebook",
+      "year": "2024",
+      "summary": "A MERN app for sharing photos and locations of places you love: my first end-to-end JavaScript project.",
+      "stack": [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js",
+        "Leaflet",
+        "OpenStreetMap"
+      ],
+      "image": "placebook",
+      "live": "https://placebook.kevinmenpara.com/",
+      "source": "https://github.com/KevinMenpara/Placebook-public",
+      "demo": {
+        "email": "demo@placebook.test",
+        "password": "DemoPlace2026",
+        "note": "The API is on Render's free tier: the first visit can take up to a minute to wake it."
+      },
+      "problem": "Travel recommendations get lost in chat threads. Placebook gives each place a page with a photo, an address and a map.",
+      "approach": [
+        "Started from the Udemy course \"React, NodeJS, Express & MongoDB – The MERN Fullstack Guide\", then took it further: OpenStreetMap instead of Google Maps (no API keys), uploads stored in MongoDB so they survive restarts, a seeded demo account, API tests in CI, and a live deployment.",
+        "React front end with sign-up, login and per-user collections of places.",
+        "Express and Node.js API with JWT authentication, image uploads and MongoDB storage.",
+        "Addresses are turned into coordinates with OpenStreetMap's Nominatim, and each place is shown on a Leaflet map, with no API keys or billing.",
+        "The API runs on Render and the front end on GitHub Pages, with a seeded demo account."
+      ],
+      "outcome": "A complete full-stack JavaScript app, from authentication and file uploads to deployment."
+    },
+    {
+      "slug": "git-path",
+      "kind": "personal",
+      "color": "violet",
+      "title": "Git & GitHub Path",
+      "year": "2025",
+      "summary": "A free, step-by-step guide to Git and GitHub: 48 topics in 16 phases plus a command cheat sheet, from first commit to internals.",
+      "stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "GitHub Pages"
+      ],
+      "live": "https://git-github-guide.kevinmenpara.com/",
+      "short": "Git guide",
+      "source": "https://github.com/KevinMenpara/git-github-learning",
+      "problem": "Most Git tutorials stop at add, commit and push, and the advanced material is scattered across man pages and blog posts. Learners need one path that goes from the basics to rebasing, bisect, Actions and Git internals.",
+      "approach": [
+        "Wrote 48 topics in 16 phases, each with explanations, diagrams and commands you can copy.",
+        "Built it with Next.js as a static site: every topic has its own page, title and previous/next links, so any topic can be linked to and found in search.",
+        "Added topic search, one-click copy on every code block, and a searchable command cheat sheet.",
+        "Deployed it to GitHub Pages with pinned GitHub Actions workflows that lint and build every change."
+      ],
+      "outcome": "A complete, free Git and GitHub curriculum anyone can follow from start to finish, or link to one topic at a time."
+    },
+    {
+      "slug": "payme",
+      "kind": "personal",
+      "color": "amber",
+      "title": "PayMe",
+      "year": "2024",
+      "summary": "Django sign-up and login with email two-factor verification and PDF receipts, later hardened in a full security review.",
+      "stack": [
+        "Python",
+        "Django",
+        "ReportLab"
+      ],
+      "image": "payme",
+      "source": "https://github.com/KevinMenpara/PaymentGateway",
+      "problem": "A payment flow needs a trustworthy account layer first: people sign up, prove they own their email, and get a receipt for what they registered. Getting that layer secure matters more than any feature on top of it.",
+      "approach": [
+        "Built sign-up and login in Django with a 6-digit code emailed for every sign-in, and a PDF receipt generated with ReportLab for each registration.",
+        "Reviewed it later as a security exercise and fixed what I found: passwords now use Django's salted PBKDF2 hashing instead of reversible encryption, with old accounts upgraded on their next login.",
+        "Receipts are stored privately under unguessable names and served only to their owner; one-time codes are stored only as hashes, expire after 5 minutes and allow 5 attempts.",
+        "Login no longer reveals which emails are registered, and every fix is covered by automated tests."
+      ],
+      "outcome": "A small account and receipt service with two-factor sign-in, and a documented before-and-after of finding and fixing real security flaws in my own code."
+    }
+  ]
+}
