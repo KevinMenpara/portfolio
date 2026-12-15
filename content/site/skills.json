@@ -1,0 +1,39 @@
+{
+  "groups": [
+    {
+      "group": "Languages",
+      "items": [
+        "Python",
+        "C/C++",
+        "JavaScript",
+        "SQL"
+      ]
+    },
+    {
+      "group": "Frameworks",
+      "items": [
+        "Django",
+        "React",
+        "Node.js",
+        "NumPy"
+      ]
+    },
+    {
+      "group": "Infrastructure",
+      "items": [
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "EKS",
+        "Jenkins"
+      ]
+    },
+    {
+      "group": "Data",
+      "items": [
+        "PostgreSQL",
+        "MongoDB"
+      ]
+    }
+  ]
+}

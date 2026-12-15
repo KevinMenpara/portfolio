@@ -20,16 +20,18 @@ Demo logins for Placebook and SRS are on their case-study pages. DNS for kevinme
 
 ## Updating content
 
-All text lives in one file: the journey chapters, projects and their case studies, services, skills and links.
+The easiest way is the CMS at **https://kevinmenpara.com/admin/** (sign in with GitHub): **Notes** for notes, **Site content** for your details, journey chapters, projects and case studies, services, education, skills and testimonials. Saving commits to `main`, which runs the checks and redeploys (about 2 minutes).
+
+Under the hood the content is plain files you can also edit on GitHub:
 
 ```
-src/content/profile.ts
+content/site/*.json   profile, journey, projects, services, education, skills, testimonials
+content/notes/*.md    notes (format in content/notes/README.md)
 ```
 
-Edit it, commit, and push to `main`; the site rebuilds and deploys automatically.
-Placeholder text written during the redesign is marked `ASSUMED`; search for it and replace it with your own story.
+`src/content/profile.ts` reads the JSON, fills in defaults and checks it: a missing title, an unknown colour or a case study that doesn't exist fails the build with a message naming the file and field, so a slip can't reach the live site.
 
-Project screenshots go in `src/assets/projects/` (WebP, ~1200px wide) and are imported at the top of `profile.ts`. Notes are Markdown files in `content/notes/` (format in `content/notes/README.md`).
+Project screenshots go in `src/assets/projects/` (WebP, ~1200px wide); adding a new one means importing it in `profile.ts` (`IMAGES`) and adding its name to the Screenshot options in `public/admin/config.yml`.
 
 ### Notes CMS
 
@@ -39,9 +41,9 @@ Notes can be written and edited in [Sveltia CMS](https://sveltiacms.app/) at **h
 - Drafts and scheduled notes can be checked at `/notes/preview/<slug>/` (unlisted, noindex).
 - GitHub sign-in goes through the [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) on Cloudflare Workers (`https://sveltia-cms-auth.kevinmenpara2208.workers.dev`, the `base_url` in the config), with a GitHub App installed on this repository only. "Sign In with Token" still works as a fallback.
 
-## Switches in `profile.ts`
+## Settings
 
-| Setting | What it does |
+| Setting (CMS: Site content → Profile and settings) | What it does |
 | --- | --- |
 | `contactEndpoint` | Form backend URL (e.g. Formspree). Empty: the form opens the visitor's email app. |
 | `analytics.goatcounter` | GoatCounter code. Empty: no analytics script loads. |
@@ -73,7 +75,7 @@ src/
   app/notes/      notes index and one page per note
   app/og.png/     site social preview image, generated at build time
   components/     Journey (git graph), ChapterDetails, ContactForm, JsonLd, header, footer, theme toggle
-  content/        profile.ts: the site's content
+  content/        profile.ts: loads and checks content/site/*.json
   lib/            branch colours, notes loader, fonts for preview images
   assets/         images imported by the content file
 content/notes/    Markdown notes

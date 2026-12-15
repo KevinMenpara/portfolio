@@ -1,0 +1,22 @@
+{
+  "name": "Kevin Menpara",
+  "role": "Software engineer",
+  "promise": "I build and measure AI systems in real operations, to prove how people and intelligent systems do their best work together.",
+  "location": "Rajkot, Gujarat, India",
+  "email": "kevinmenpara2208@gmail.com",
+  "phone": "+91 91068 02005",
+  "showPhone": true,
+  "resumeUrl": "https://drive.google.com/file/d/1J0x_aiWE7SiEJq6S8lv_Ck1W_UPVqhhT/view?usp=sharing",
+  "socials": {
+    "github": "https://github.com/KevinMenpara",
+    "linkedin": "https://www.linkedin.com/in/kevin-menpara-b7379322a/"
+  },
+  "contactEndpoint": "https://formspree.io/f/mljnbnjb",
+  "resumePdf": "resume.pdf",
+  "analytics": {
+    "goatcounter": "kevinmenpara"
+  },
+  "newsletter": {
+    "buttondown": "KevinMenpara"
+  }
+}

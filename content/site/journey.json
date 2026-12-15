@@ -1,0 +1,161 @@
+{
+  "chapters": [
+    {
+      "id": "school",
+      "year": "2019",
+      "when": "2019 – 2021",
+      "title": "Higher secondary",
+      "place": "Lotus High School",
+      "summary": "Finished school (PCM) with distinction and chose to study technology.",
+      "story": "What got me into programming was Google Search: I wanted to know how one search box could connect everything on the web. I finished higher secondary in Physics, Chemistry and Maths with a first-class distinction and chose to study technology.",
+      "changes": [
+        {
+          "kind": "added",
+          "text": "First class with distinction, PCM"
+        }
+      ]
+    },
+    {
+      "id": "da-iict",
+      "year": "2021",
+      "when": "2021 – 2025",
+      "title": "B.Tech at DA-IICT",
+      "place": "DA-IICT, Gandhinagar",
+      "summary": "Computer science foundations, first full-stack apps, and leading my batch.",
+      "story": "Four years of computer science foundations: data structures, operating systems, databases, networks, cloud and cryptography. I built my first Django apps here, took part in Hacktoberfest and a summer school, applied to Google Summer of Code, and learned to lead as well as code: as batch representative I took students' concerns to professors and the administration, and I organised college-fest events.",
+      "changes": [
+        {
+          "kind": "led",
+          "text": "Batch representative: represented students to professors and the administration"
+        },
+        {
+          "kind": "led",
+          "text": "Organised college-fest events with 10,000+ combined footfall and ₹10 lakh+ in funding"
+        },
+        {
+          "kind": "added",
+          "text": "Hacktoberfest and a summer school"
+        },
+        {
+          "kind": "added",
+          "text": "Owned deployment for our team's Django course project"
+        }
+      ],
+      "projects": [
+        "srs"
+      ]
+    },
+    {
+      "id": "rovren",
+      "year": "2023",
+      "when": "May – Jul 2023",
+      "title": "Full-stack developer intern",
+      "place": "Rovren Technology",
+      "summary": "Shipped two production systems for real clients, including secure registration for 1,000+ users.",
+      "story": "My first production work, on ToolJet, PostgreSQL and AWS S3. The RITAAwards platform handled registrations for an IT industry association's awards, and GeoPanap managed land leases and environmental compliance for a semi-government agency. Real users, real data, and a real need to keep it secure.",
+      "changes": [
+        {
+          "kind": "added",
+          "text": "RITAAwards: registration and verification, end to end"
+        },
+        {
+          "kind": "safer",
+          "text": "AES-256 encryption cut data-breach risk by 95%"
+        },
+        {
+          "kind": "added",
+          "text": "GeoPanap: lease, customer and compliance tracking with versioned database migrations"
+        }
+      ],
+      "metric": {
+        "value": "1,000+",
+        "label": "users registered through the platform"
+      },
+      "caseStudies": [
+        "rita-awards",
+        "geopanap"
+      ]
+    },
+    {
+      "id": "improwised",
+      "year": "2024",
+      "when": "May – Jul 2024",
+      "title": "Software engineer intern",
+      "place": "Improwised Technology",
+      "summary": "Built an LLM system that finds and fixes infrastructure errors, 34% faster than DevOps engineers.",
+      "story": "I built an error-resolving system for Kubernetes alerts. It sorts and groups them, finds the root cause with RAG over past incidents and community cheat sheets, fixes the safe errors itself through guarded connectors, and sends risky ones to DevOps on Slack with its findings. It ran on Mistral, then Llama, and finally a fine-tuned, quantized Llama 3 8B run in-house.",
+      "changes": [
+        {
+          "kind": "faster",
+          "text": "34% faster than DevOps engineers from incident to fix, on about 3,000 test environments"
+        },
+        {
+          "kind": "steadier",
+          "text": "70% higher on a combined reliability score of about 10 KPIs"
+        },
+        {
+          "kind": "safer",
+          "text": "Only pre-approved commands could reach production"
+        }
+      ],
+      "metric": {
+        "value": "34%",
+        "label": "faster than DevOps engineers, incident to fix"
+      },
+      "caseStudies": [
+        "ers"
+      ],
+      "projects": [
+        "placebook",
+        "payme"
+      ]
+    },
+    {
+      "id": "graduate",
+      "year": "2025",
+      "when": "2025",
+      "title": "Graduated",
+      "place": "DA-IICT",
+      "summary": "B.Tech in Information & Technology, first class with distinction.",
+      "story": "Graduated with a B.Tech in Information & Technology, first class with distinction. My final-year project was an internship at Infoanalytica, after two internships: RITAAwards and GeoPanap in 2023, and the error-resolving system in 2024.",
+      "changes": [
+        {
+          "kind": "added",
+          "text": "B.Tech, first class with distinction"
+        },
+        {
+          "kind": "added",
+          "text": "Final-year internship at Infoanalytica"
+        }
+      ],
+      "projects": [
+        "git-path"
+      ]
+    },
+    {
+      "id": "now",
+      "year": "Now",
+      "when": "2026",
+      "title": "What's next",
+      "place": "Rajkot, India",
+      "summary": "Building OCOS and an open method for measuring how people and AI systems work together.",
+      "story": "At Improwised I built a system that let AI fix infrastructure errors and kept asking the next question: did the fix actually work, and who owned it when it didn't? That question is now my work. I'm building OCOS (Operational Cognition OS), which shows who owns each piece of work across people and AI agents, where it's stuck, and whether it's improving. Alongside it I'm writing an open method for measuring that work, honestly and neutrally, whoever built the system. I publish what I measure, including what doesn't work.",
+      "changes": [
+        {
+          "kind": "added",
+          "text": "Building OCOS: who owns the work, across people and AI agents"
+        },
+        {
+          "kind": "added",
+          "text": "Writing an open method for measuring human and AI work"
+        }
+      ],
+      "links": [
+        {
+          "label": "Open OCOS",
+          "href": "https://ocos.kevinmenpara.com/"
+        }
+      ]
+    }
+  ]
+}

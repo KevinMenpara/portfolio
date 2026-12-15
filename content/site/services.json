@@ -1,0 +1,32 @@
+{
+  "services": [
+    {
+      "title": "Backends and APIs",
+      "body": "Django or Node.js services with a clean API, a sensible database design and tests.",
+      "stack": [
+        "Django",
+        "Node.js",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "title": "Measuring AI in your operations",
+      "body": "Find out whether the AI in your operations is actually working: who owns each step, where work gets stuck, and what changed, measured honestly against the work before it.",
+      "stack": [
+        "Evaluation",
+        "KPIs",
+        "LLMs"
+      ]
+    },
+    {
+      "title": "Containers and deployment",
+      "body": "Docker, CI pipelines and Kubernetes setups that a small team can run.",
+      "stack": [
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Jenkins"
+      ]
+    }
+  ]
+}
