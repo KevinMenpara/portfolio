@@ -13,7 +13,11 @@
           "kind": "added",
           "text": "First class with distinction, PCM"
         }
-      ]
+      ],
+      "metric": null,
+      "caseStudies": [],
+      "projects": [],
+      "links": []
     },
     {
       "id": "da-iict",
@@ -41,16 +45,19 @@
           "text": "Owned deployment for our team's Django course project"
         }
       ],
+      "metric": null,
+      "caseStudies": [],
       "projects": [
         "srs"
-      ]
+      ],
+      "links": []
     },
     {
       "id": "rovren",
       "year": "2023",
       "when": "May – Jul 2023",
       "title": "Full-stack developer intern",
-      "place": "Rovren Technology",
+      "place": "Improwised Technology with Rovren",
       "summary": "Shipped two production systems for real clients, including secure registration for 1,000+ users.",
       "story": "My first production work, on ToolJet, PostgreSQL and AWS S3. The RITAAwards platform handled registrations for an IT industry association's awards, and GeoPanap managed land leases and environmental compliance for a semi-government agency. Real users, real data, and a real need to keep it secure.",
       "changes": [
@@ -74,7 +81,9 @@
       "caseStudies": [
         "rita-awards",
         "geopanap"
-      ]
+      ],
+      "projects": [],
+      "links": []
     },
     {
       "id": "improwised",
@@ -108,7 +117,8 @@
       "projects": [
         "placebook",
         "payme"
-      ]
+      ],
+      "links": []
     },
     {
       "id": "graduate",
@@ -128,9 +138,12 @@
           "text": "Final-year internship at Infoanalytica"
         }
       ],
+      "metric": null,
+      "caseStudies": [],
       "projects": [
         "git-path"
-      ]
+      ],
+      "links": []
     },
     {
       "id": "now",
@@ -150,6 +163,9 @@
           "text": "Writing an open method for measuring human and AI work"
         }
       ],
+      "metric": null,
+      "caseStudies": [],
+      "projects": [],
       "links": [
         {
           "label": "Open OCOS",
