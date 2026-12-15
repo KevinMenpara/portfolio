@@ -33,6 +33,10 @@ jobs:
           done
       - name: Lighthouse
         run: npx lhci autorun --config=lighthouserc.live.json
+      # Score table on the run's page (Actions -> Live site checks -> a run).
+      - name: Score summary
+        if: always() && hashFiles('lighthouse-live-report/manifest.json') != ''
+        run: node scripts/lighthouse-summary.mjs lighthouse-live-report >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the Lighthouse report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

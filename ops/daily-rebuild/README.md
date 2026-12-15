@@ -38,11 +38,11 @@ The two cron expressions must match `WORKFLOWS` in `worker.js` exactly.
 
 ### 3. Check it
 
-In the Worker, open **Settings → Trigger events**, or the **Schedule** tab in the editor's preview, and **trigger** the `35 0 * * *` event once. Within a minute a new "Deploy to GitHub Pages" run should appear in the portfolio's **Actions** tab, started by `workflow_dispatch`. If it fails, the Worker's **Logs** show GitHub's reply (401: wrong token; 403/404: the token lacks Actions write on this repository).
+Cloudflare has no "run now" button for cron triggers, so wait for the first scheduled run (06:05 India time) and look at the portfolio's **Actions** tab: a "Deploy to GitHub Pages" run started by `workflow_dispatch` means it works. If none appears, the Worker's **Logs** show why: 401 means a wrong or revoked token; 403 or 404 means the token lacks Actions write on this repository; nothing logged means the cron triggers aren't saved.
 
 ### 4. Token renewal
 
-When the token expires, the Worker's runs fail with HTTP 401 and only the GitHub backup schedules remain. Before the expiry date, generate a new token (step 1) and replace the `GITHUB_TOKEN` secret (step 2.3).
+If the token has an expiry date: when it expires, the Worker's runs fail with HTTP 401 and only the GitHub backup schedules remain. Before the expiry date, generate a new token (step 1) and replace the `GITHUB_TOKEN` secret (step 2.3).
 
 ## Command-line alternative
 

@@ -63,10 +63,10 @@ What Claude has built, and what only Kevin can do. Last updated 15 Dec 2026.
 - [x] **SRS:** the 4 accounts in the old committed database were dummy accounts; nothing to do.
 
 ### Open
-- [ ] **Old PayMe branches** (`signUpLogin`, `signUpLogin2FA`, `paymentProcess`, `deployment`): delete them on GitHub (Claude can't push tags or delete branches from its sessions). First keep `deployment`'s history, which no pull request holds: on the PaymentGateway repo, **Releases → Draft a new release → Choose a tag**, type `archive/deployment`, target `deployment`, and save as a draft or publish. Then **Branches** → delete all four. The others stay reachable through PRs #1, #2 and #5.
-- [ ] **Keep the daily rebuild alive:** set up the Cloudflare Worker in `ops/daily-rebuild/` (steps in its README: a fine-grained token with Actions write on this repo, paste the code, add the secret and two cron triggers). It starts the daily rebuild and the weekly live checks through GitHub's API, which GitHub never pauses; the GitHub schedules stay as backup.
-- [ ] **Renew the daily-rebuild token** before it expires (replace the Worker's `GITHUB_TOKEN` secret). Note the expiry date when you create it.
+- [x] **Old PayMe branches** deleted; the old `deployment` branch (payment flow + Render deploy) is kept as the tag `archive/deployment` (pre-release "Archive: old deployment branch"). The others stay reachable through PRs #1, #2 and #5.
+- [x] **Daily rebuild Worker** set up on Cloudflare (`kevinmenpara-daily-rebuild`: both cron triggers and the `GITHUB_TOKEN` secret). It starts the daily rebuild and the weekly live checks through GitHub's API, which GitHub never pauses; the GitHub schedules stay as backup. First run: 16 Dec 2026, 06:05 IST.
+- [x] **Daily-rebuild token** has no expiration. If it's ever revoked or regenerated, replace the Worker's `GITHUB_TOKEN` secret (the Worker's logs then show HTTP 401).
 - [ ] **Newsletter emails:** Buttondown's free plan doesn't email new RSS items automatically, so after publishing a note, send it from Buttondown yourself (paste the title, summary and link).
-- [ ] **2023 journey chapter** still says "Rovren Technology" while RITAAwards and GeoPanap say "Improwised Technology, with Rovren". Change it in the CMS (Site content → Journey) if it should match.
-- [ ] **SRS accessibility** scores 0.77 on Lighthouse (team project's original templates). Optional fix: labels on form fields and contrast.
+- [x] **2023 journey chapter** now reads "Improwised Technology with Rovren" (edited in the CMS).
+- [ ] **Lighthouse fixes** waiting to merge: SRS (accessibility 0.77 → 1.0, SEO → 1.0, hero image 1.15 MB → 122 KB) and Placebook (accessibility 0.90 → 1.0, best practices → 1.0). Scores: Actions → Live site checks → a run.
 - [ ] **Next note:** pick it with the strategy chat.
