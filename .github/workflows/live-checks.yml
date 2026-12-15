@@ -6,7 +6,9 @@ name: Live site checks
 # best-practice or SEO drops; the Render apps and OCOS only warn.
 on:
   schedule:
-    - cron: "37 2 * * 1" # Mondays 08:07 India time
+    # Started Mondays 08:07 India time by the Worker in ops/daily-rebuild/;
+    # this schedule is the backup (Mondays 10:07 India time).
+    - cron: "37 4 * * 1"
   workflow_dispatch:
 
 permissions:

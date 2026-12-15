@@ -4,9 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Daily rebuild at 06:05 India time, so scheduled notes go live on their date.
+  # Daily rebuild so scheduled notes go live on their date. The main trigger is
+  # the Cloudflare Worker in ops/daily-rebuild/ (06:05 India time, via the API,
+  # which GitHub never pauses); this schedule is the backup (07:35 India time).
   schedule:
-    - cron: "35 0 * * *"
+    - cron: "5 2 * * *"
 
 permissions:
   contents: read

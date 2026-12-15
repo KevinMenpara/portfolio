@@ -37,7 +37,7 @@ Project screenshots go in `src/assets/projects/` (WebP, ~1200px wide); adding a 
 
 Notes can be written and edited in [Sveltia CMS](https://sveltiacms.app/) at **https://kevinmenpara.com/admin/** (config: `public/admin/config.yml`). Sign in with GitHub; saving commits to `main`, which runs the checks and redeploys. Images uploaded there go to `public/media/` and are served at `/media/`.
 
-- **Draft** keeps a note off the site; a **future date** schedules it (the deploy workflow also runs daily at 06:05 IST).
+- **Draft** keeps a note off the site; a **future date** schedules it (the site rebuilds every morning: 06:05 IST via the Worker in `ops/daily-rebuild/`, 07:35 at the latest).
 - Drafts and scheduled notes can be checked at `/notes/preview/<slug>/` (unlisted, noindex).
 - GitHub sign-in goes through the [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) on Cloudflare Workers (`https://sveltia-cms-auth.kevinmenpara2208.workers.dev`, the `base_url` in the config), with a GitHub App installed on this repository only. "Sign In with Token" still works as a fallback.
 
@@ -86,7 +86,7 @@ tests/            smoke.mjs: every page at desktop and phone size
 ## Automation
 
 - `.github/workflows/checks.yml` runs on every push and pull request: build, type check, smoke test (`tests/smoke.mjs`) and Lighthouse minimums (`lighthouserc.json`).
-- `.github/workflows/deploy.yml` builds on every push to `main` and every morning at 06:05 IST (to publish scheduled notes), generates the résumé PDF and publishes `out/` to GitHub Pages. The base path and site address come from the Pages settings, so the custom domain needs no code change.
+- `.github/workflows/deploy.yml` builds on every push to `main` and every morning at 06:05 IST (to publish scheduled notes; started by the Cloudflare Worker in `ops/daily-rebuild/`, which GitHub never pauses, with a GitHub schedule at 07:35 IST as backup), generates the résumé PDF and publishes `out/` to GitHub Pages. The base path and site address come from the Pages settings, so the custom domain needs no code change.
 - `.github/workflows/links.yml` checks every link on the site weekly.
 - `.github/workflows/live-checks.yml` runs Lighthouse on every live site (portfolio, guide, Placebook, SRS, OCOS) every Monday and on demand (`lighthouserc.live.json`): the portfolio and guide fail on accessibility, best-practice or SEO drops; the others warn.
 - `.github/dependabot.yml` opens one grouped update PR a month for npm (minor and patch) and one for GitHub Actions. Actions are pinned to exact commits.

@@ -21,7 +21,7 @@ The easiest way to add or edit a note is the CMS at https://kevinmenpara.com/adm
 
 - **Draft:** add `draft: true` to keep a note off the site while you write it.
 - **Scheduled:** a note with a future `date` stays off the site until that date
-  (India time). The site rebuilds every morning at 06:05 IST, so it goes live then.
+  (India time). The site rebuilds every morning (06:05 IST, 07:35 at the latest), so it goes live then.
 - **Preview:** drafts and scheduled notes are built at `/notes/preview/<file-name>/`,
   unlisted and marked noindex, so you can check them before they go live. The
   Markdown is in this public repository, so a preview is not a secret.

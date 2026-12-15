@@ -1,0 +1,10 @@
+# Optional: deploy from the command line with `npx wrangler deploy` in this folder,
+# then `npx wrangler secret put GITHUB_TOKEN`. The dashboard route in README.md
+# needs neither.
+name = "kevinmenpara-daily-rebuild"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# UTC. 06:05 and 08:07 India time. Must match WORKFLOWS in worker.js.
+[triggers]
+crons = ["35 0 * * *", "37 2 * * 1"]
