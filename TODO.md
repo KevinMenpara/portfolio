@@ -1,6 +1,6 @@
 # Portfolio to-do
 
-What Claude has built, and what only Kevin can do. Last updated 13 Dec 2026.
+What Claude has built, and what only Kevin can do. Last updated 15 Dec 2026.
 
 ## Claude's list
 
@@ -20,6 +20,11 @@ What Claude has built, and what only Kevin can do. Last updated 13 Dec 2026.
 - [x] **Every live app on kevinmenpara.com:** portfolio at the root, [git-github-guide](https://git-github-guide.kevinmenpara.com), [srs](https://srs.kevinmenpara.com), [placebook](https://placebook.kevinmenpara.com) and [ocos](https://ocos.kevinmenpara.com) subdomains (DNS on Hostinger). Placebook's front end moved to GitHub Pages because Render's free plan allows two custom domains; its API stays on Render. All links, the profile README and the sitemaps use the new addresses.
 - [x] Demo buttons open the case study's login box; Placebook shows a "waking the server" banner; Dependabot sends one grouped update PR a month (major versions skipped); CI retries the browser install.
 - [x] "Open OCOS" button in the Now chapter.
+- [x] **CMS** at https://kevinmenpara.com/admin/ ([Sveltia CMS](https://sveltiacms.app/)): **Notes** plus **Site content** (profile and settings, journey, projects and case studies, services, education, skills, testimonials), all stored as files in this repo (`content/notes/`, `content/site/`). Sign in with GitHub through the authenticator Worker (`sveltia-cms-auth` repo, GitHub App limited to this repo, `ALLOWED_DOMAINS=kevinmenpara.com`; its plain settings live in `wrangler.toml`). The build checks the content and stops with a clear message on a mistake.
+- [x] **Notes pipeline:** scheduled publishing (a future date goes live that day, with a daily 06:05 IST rebuild), unlisted noindex draft previews at `/notes/preview/<slug>/`, reading time, a social preview image per note, an RSS feed at `/notes/rss.xml` and a Buttondown signup at the end of every note and on the notes list.
+- [x] **Live site checks:** Lighthouse on every live site every Monday (and on demand from the Actions tab). Portfolio and guide fail on accessibility, best-practice or SEO drops; Placebook, SRS and OCOS warn.
+- [x] **Major upgrades:** portfolio on TypeScript 7, `@types/node` 26 and Node 26 (LTS) in CI; Git guide on Tailwind CSS 4 and react-chartjs-2 6 (every page compared before and after).
+- [x] CMS-era checks: résumé must print to one A4 page (smoke test); the Chromium install in CI retries and recovers from hung package mirrors.
 
 ## Kevin's list
 
@@ -32,6 +37,7 @@ What Claude has built, and what only Kevin can do. Last updated 13 Dec 2026.
 - [x] Domain kevinmenpara.com bought, verified with GitHub; custom domains set on GitHub Pages and Render; old Render Placebook static site deleted.
 - [x] Website links set on the portfolio, profile, guide, Placebook and SRS repos.
 - [x] PayMe's Google OAuth client secret (exposed in old repo history) reset in Google Cloud.
+- [x] Signed in to the CMS with GitHub; newsletter signup, GoatCounter and the LinkedIn preview checked on the live site.
 
 ### Quick (minutes)
 - [x] **Merged [PaymentGateway#9](https://github.com/KevinMenpara/PaymentGateway/pull/9)** (PayMe security fixes).
@@ -55,3 +61,11 @@ What Claude has built, and what only Kevin can do. Last updated 13 Dec 2026.
 ### Bigger moves
 - [x] **Custom domain:** https://kevinmenpara.com (bought on Hostinger, DNS pointed at GitHub Pages, HTTPS on, domain verified with GitHub). Old `kevinmenpara.github.io/portfolio` links redirect.
 - [x] **SRS:** the 4 accounts in the old committed database were dummy accounts; nothing to do.
+
+### Open
+- [ ] **Old PayMe branches** (`signUpLogin`, `signUpLogin2FA`, `paymentProcess`, `deployment`): delete them on GitHub (Claude can't push tags or delete branches from its sessions). First keep `deployment`'s history, which no pull request holds: on the PaymentGateway repo, **Releases → Draft a new release → Choose a tag**, type `archive/deployment`, target `deployment`, and save as a draft or publish. Then **Branches** → delete all four. The others stay reachable through PRs #1, #2 and #5.
+- [ ] **Keep the daily rebuild alive:** GitHub pauses scheduled workflows in a public repo after 60 days with no commits, which would stop scheduled notes (and the weekly live checks). Any commit (a note, a CMS edit) resets the clock. Permanent fix proposed: a free Cloudflare cron that triggers the rebuild every morning, which GitHub never pauses (needs a fine-grained GitHub token from you).
+- [ ] **Newsletter emails:** Buttondown's free plan doesn't email new RSS items automatically, so after publishing a note, send it from Buttondown yourself (paste the title, summary and link).
+- [ ] **2023 journey chapter** still says "Rovren Technology" while RITAAwards and GeoPanap say "Improwised Technology, with Rovren". Change it in the CMS (Site content → Journey) if it should match.
+- [ ] **SRS accessibility** scores 0.77 on Lighthouse (team project's original templates). Optional fix: labels on form fields and contrast.
+- [ ] **Next note:** pick it with the strategy chat.

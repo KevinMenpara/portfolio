@@ -1,0 +1,40 @@
+name: Live site checks
+
+# Lighthouse on the live sites (portfolio, Git guide, Placebook, SRS, OCOS):
+# catches problems a build check can't see, such as a broken deploy, a slow
+# host or a third-party script. Portfolio and guide fail on accessibility,
+# best-practice or SEO drops; the Render apps and OCOS only warn.
+on:
+  schedule:
+    - cron: "37 2 * * 1" # Mondays 08:07 India time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Actions are pinned to exact commits so a moved tag can't change what runs.
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      # Render's free apps sleep; wake them first so the scores measure the app, not the cold start.
+      - name: Wake the Render apps
+        run: |
+          for url in https://srs.kevinmenpara.com/ https://kmenpara-placebook-api.onrender.com/api/health https://ocos.kevinmenpara.com/healthz; do
+            curl -s -o /dev/null -m 120 -w "%{http_code} $url\n" "$url" || true
+          done
+      - name: Lighthouse
+        run: npx lhci autorun --config=lighthouserc.live.json
+      - name: Keep the Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-live-report
+          path: lighthouse-live-report
+          retention-days: 30
