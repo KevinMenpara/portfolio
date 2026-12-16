@@ -1,6 +1,6 @@
 # Portfolio to-do
 
-What Claude has built, and what only Kevin can do. Last updated 15 Dec 2026.
+What Claude has built, and what only Kevin can do. Last updated 16 Dec 2026.
 
 ## Claude's list
 
@@ -68,5 +68,5 @@ What Claude has built, and what only Kevin can do. Last updated 15 Dec 2026.
 - [x] **Daily-rebuild token** has no expiration. If it's ever revoked or regenerated, replace the Worker's `GITHUB_TOKEN` secret (the Worker's logs then show HTTP 401).
 - [ ] **Newsletter emails:** Buttondown's free plan doesn't email new RSS items automatically, so after publishing a note, send it from Buttondown yourself (paste the title, summary and link).
 - [x] **2023 journey chapter** now reads "Improwised Technology with Rovren" (edited in the CMS).
-- [ ] **Lighthouse fixes** waiting to merge: SRS (accessibility 0.77 → 1.0, SEO → 1.0, hero image 1.15 MB → 122 KB) and Placebook (accessibility 0.90 → 1.0, best practices → 1.0). Scores: Actions → Live site checks → a run.
+- [x] **Lighthouse:** every live page in the green. SRS (accessibility 77 → 100, SEO 91 → 100, performance 72 → 92; hero image 1.15 MB → 122 KB), Placebook (accessibility 90 → 100, best practices → 100) and OCOS (100 across the board, fixed in its own repo). Scores: Actions → Live site checks → a run.
 - [ ] **Next note:** pick it with the strategy chat.
