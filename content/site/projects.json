@@ -8,7 +8,7 @@
       "team": "I led a 7-member team and designed the core workflows.",
       "title": "Sales execution engine",
       "year": "2025",
-      "summary": "Generates 20K+ curated, high-intent leads per project across 10+ projects a month, with AI prompts, voice-agent verification and 600M+ cleaned records behind it.",
+      "summary": "An agentic lead-intelligence platform that delivers 20K+ curated, high-intent leads per project across 10+ projects monthly.",
       "stack": [
         "FastAPI",
         "PostgreSQL",
@@ -17,21 +17,21 @@
         "Docker",
         "Voice agents"
       ],
-      "problem": "Each sales project needs a focused list of the right people to contact. The data built up over 10+ years was largely outdated, so it had to be enriched with fresh data rather than reused. Volume alone didn't help either: the pool had to be funnelled down with intelligent data, so SDRs spend their effort only on prospects worth a call, and no existing data source provides data that focused. And building each list took someone who knew which data sources and data points to use.",
+      "problem": "Legacy B2B data accumulated over more than a decade had decayed and needed continuous enrichment before it could support new campaigns. Raw volume did not translate into sales capacity: the lead pool had to be narrowed with intent and fit signals so that SDR effort was concentrated on qualified prospects, a level of precision no single commercial data source provided. Project setup also depended on specialists who knew which data sources and data points each engagement required.",
       "approach": [
-        "Architected the sales execution engine and led a 7-member team building it, designing the core workflows that produce curated leads for each project.",
-        "Made the platform agentic: anyone can start a project from its statement of work, without knowing the data sources or data points, and the AI suggests what to use, drawing on a knowledge base curated over a decade.",
-        "Designed and built a prompt management platform that runs 500K+ prompts a day across Google, Claude and Microsoft PowerApps, with versioned prompts and an audit trail that makes each run reproducible.",
-        "Designed and integrated an automated tele-verification step with outbound voice agents, which narrows the raw lead pool to the 2% with high intent before it reaches sales.",
-        "Built ETL pipelines that clean, transform and consolidate 600M+ legacy records spanning 10+ years, so analytics and lead generation work from consistent data."
+        "Architected the sales execution engine and led a 7-member team, designing the core workflows that produce curated lead sets for each project.",
+        "Designed an agentic workflow that converts a client statement of work (SOW) into a data plan: AI agents recommend data sources and data points from a knowledge base curated over a decade, so projects can be configured without specialist data expertise.",
+        "Built a prompt management platform executing 500K+ prompts daily across Google, Claude and Microsoft PowerApps, with prompt versioning and execution audit trails for reproducible runs.",
+        "Integrated automated tele-verification through outbound voice agents, reducing the raw lead pool to a 2% high-intent segment before sales handoff.",
+        "Engineered ETL pipelines to cleanse, transform and consolidate 600M+ legacy records spanning 10+ years, improving data consistency and reliability for downstream analytics."
       ],
       "resume": [
-        "Architected a sales engine, leading a team of 7: 20K+ high-intent leads/project, 10+ projects/month.",
-        "Built a prompt platform: 500K+ prompts/day on Google, Claude and PowerApps, versioned and audited.",
-        "Integrated outbound voice-agent tele-verification, filtering raw leads to a 2% high-intent segment for sales.",
-        "Built ETL pipelines that consolidated 600M+ legacy records from 10+ years for reliable analytics."
+        "Architected an agentic sales execution engine and led a 7-member team, delivering 20K+ curated, high-intent leads per project across 10+ projects monthly.",
+        "Built a prompt management platform running 500K+ prompts daily on Google, Claude and PowerApps.",
+        "Integrated voice-agent tele-verification, isolating a 2% high-intent segment for sales handoff.",
+        "Engineered ETL pipelines consolidating 600M+ legacy records spanning 10+ years."
       ],
-      "outcome": "20K+ curated, high-intent leads per project across 10+ projects every month, 500K+ prompts a day run with versioning and audits, and 600M+ legacy records consolidated into consistent data."
+      "outcome": "20K+ curated, high-intent leads per project across 10+ projects monthly; 500K+ prompts executed daily with versioning and audit trails; 600M+ legacy records consolidated into a consistent data foundation; and projects configured directly from the client SOW."
     },
     {
       "slug": "ers",
@@ -101,9 +101,9 @@
         "Put a message queue between alert intake and analysis, so bursts of alerts were never dropped."
       ],
       "resume": [
-        "Built an LLM system for Kubernetes alerts: groups them, finds root causes with RAG, fixes safe errors via allow-listed connectors and escalates risky ones to DevOps on Slack.",
-        "Moved from Mistral to a fine-tuned, quantized Llama 3 8B in-house, avoiding rate limits and token costs.",
-        "On ~3,000 failing test environments: 34% faster than DevOps engineers, 70% higher on ~10 reliability KPIs."
+        "Built an LLM system for Kubernetes alerts that correlates related alerts, performs RAG-based root-cause analysis, remediates safe errors via allow-listed connectors and escalates risky ones to DevOps.",
+        "Migrated to a fine-tuned, quantized in-house Llama 3 8B, eliminating API rate limits and token costs.",
+        "Benchmark (~3,000 environments): 34% faster than DevOps engineers, 70% higher on ~10 reliability KPIs."
       ],
       "outcome": "Measured on a test suite of about 3,000 failing sandbox environments, each with an exhaustive list of valid solutions, and compared with DevOps engineers: ERS was 34% faster from incident to a fix, or to a clear report for a human, and 70% more reliable on a combined score of about 10 KPIs, including sorting accuracy, root-cause identification, fix accuracy, speed, accuracy of findings on escalation, and the share of errors solved without a human. Each stage was scored right or wrong against the valid solutions, and the stage results were combined into the final score."
     },

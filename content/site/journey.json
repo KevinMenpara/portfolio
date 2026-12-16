@@ -126,29 +126,33 @@
       "when": "Jan 2025 – Present",
       "title": "Software engineer",
       "place": "InfoAnalytica Consulting, Ahmedabad",
-      "summary": "Architected a sales execution engine and led a 7-member team: 20K+ high-intent leads per project, 10+ projects a month.",
-      "story": "I joined InfoAnalytica for my final-year internship and stayed on as a software engineer. I architected its sales execution engine and lead the 7-member team building it. It's agentic: anyone can start a project from its statement of work, and the AI suggests the data sources and data points, drawing on a knowledge base curated over a decade. Around it I built a prompt management platform that runs 500K+ prompts a day across Google, Claude and Microsoft PowerApps with versioning and audits, an automated tele-verification step with outbound voice agents that keeps only the 2% of leads with high intent, and ETL pipelines that consolidated 600M+ legacy records from 10+ years.",
+      "summary": "Architected an agentic sales execution engine and led a 7-member team, delivering 20K+ high-intent leads per project across 10+ projects monthly.",
+      "story": "Joined InfoAnalytica as a final-year intern and continued as a software engineer. I architected the company's sales execution engine and lead the 7-member team building it. The platform is agentic: projects are configured directly from a client SOW, with AI recommending data sources and data points from a knowledge base curated over a decade. Supporting systems include a prompt management platform executing 500K+ prompts daily across Google, Claude and Microsoft PowerApps with versioning and audit trails; automated tele-verification through outbound voice agents that isolates a 2% high-intent segment; and ETL pipelines that consolidated 600M+ legacy records spanning 10+ years.",
       "changes": [
         {
           "kind": "led",
-          "text": "Led a 7-member team on the sales execution engine"
+          "text": "Led a 7-member team building the sales execution engine"
         },
         {
           "kind": "added",
-          "text": "20K+ curated, high-intent leads per project, 10+ projects a month"
+          "text": "20K+ curated, high-intent leads per project, 10+ projects monthly"
         },
         {
           "kind": "added",
-          "text": "Prompt platform: 500K+ prompts a day, versioned and audited"
+          "text": "Agentic project setup from the client SOW"
+        },
+        {
+          "kind": "added",
+          "text": "Prompt platform: 500K+ prompts daily, versioned and audited"
         },
         {
           "kind": "steadier",
-          "text": "600M+ legacy records from 10+ years cleaned and consolidated"
+          "text": "600M+ legacy records cleansed and consolidated"
         }
       ],
       "metric": {
         "value": "20K+",
-        "label": "high-intent leads per project, 10+ projects a month"
+        "label": "high-intent leads per project, 10+ projects monthly"
       },
       "caseStudies": [
         "sales-engine"
@@ -163,7 +167,7 @@
       "title": "Graduated",
       "place": "DA-IICT",
       "summary": "B.Tech in Information & Technology, first class with distinction.",
-      "story": "Graduated with a B.Tech in Information & Technology, first class with distinction, after internships on RITAAwards and GeoPanap in 2023 and the error-resolving system in 2024. My final-year internship was at InfoAnalytica, where I still work.",
+      "story": "Graduated with a B.Tech in Information & Technology, first class with distinction, after internships on RITAAwards and GeoPanap in 2023 and the error-resolving system in 2024. My final-year internship was at InfoAnalytica, where I continued as a software engineer.",
       "changes": [
         {
           "kind": "added",
