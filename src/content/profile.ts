@@ -11,6 +11,7 @@ import type { StaticImageData } from "next/image";
 import srs from "@/assets/projects/srs.webp";
 import placebook from "@/assets/projects/placebook.webp";
 import payme from "@/assets/projects/payme.webp";
+import ocos from "@/assets/projects/ocos.webp";
 import profileData from "../../content/site/profile.json";
 import journeyData from "../../content/site/journey.json";
 import projectsData from "../../content/site/projects.json";
@@ -91,7 +92,7 @@ export type Education = { title: string; place: string; when: string; detail: st
 /* ───────────────────────── Checking the data ───────────────────────── */
 
 /** Screenshots the CMS can choose for a project (src/assets/projects/<name>.webp). */
-const IMAGES: Record<string, StaticImageData> = { srs, placebook, payme };
+const IMAGES: Record<string, StaticImageData> = { srs, placebook, payme, ocos };
 
 const COLORS: BranchColor[] = ["main", "blue", "green", "amber", "violet", "rose"];
 const CHANGE_KINDS: Change["kind"][] = ["added", "faster", "safer", "steadier", "led"];

@@ -152,7 +152,7 @@ collections:
               - { label: Branch colour, name: color, widget: select, options: [main, blue, green, amber, violet, rose] }
               - { label: Summary, name: summary, widget: text }
               - { label: Built with, name: stack, widget: list, field: { label: Technology, name: item, widget: string } }
-              - { label: Screenshot, name: image, widget: select, required: false, options: [srs, placebook, payme], hint: "Images in src/assets/projects/. A new one needs a small code change." }
+              - { label: Screenshot, name: image, widget: select, required: false, options: [srs, placebook, payme, ocos], hint: "Images in src/assets/projects/. A new one needs a small code change." }
               - { label: Live app link, name: live, widget: string, required: false }
               - { label: Source code link, name: source, widget: string, required: false }
               - label: Demo login

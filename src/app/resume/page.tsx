@@ -129,9 +129,9 @@ export default function Resume() {
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-12 print:mt-3">
+    <section className="mt-12 print:mt-2">
       <h2 className="text-2xl font-semibold tracking-tight print:text-[14pt]">{title}</h2>
-      <div className="mt-5 grid gap-6 print:mt-1.5 print:gap-2">{children}</div>
+      <div className="mt-5 grid gap-6 print:mt-1 print:gap-1.5">{children}</div>
     </section>
   );
 }
