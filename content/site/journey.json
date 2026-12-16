@@ -121,13 +121,49 @@
       "links": []
     },
     {
+      "id": "infoanalytica",
+      "year": "2025",
+      "when": "Jan 2025 – Present",
+      "title": "Software engineer",
+      "place": "InfoAnalytica Consulting, Ahmedabad",
+      "summary": "Architected a sales execution engine and led a 7-member team: 20K+ high-intent leads per project, 10+ projects a month.",
+      "story": "I joined InfoAnalytica for my final-year internship and stayed on as a software engineer. I architected its sales execution engine and lead the 7-member team building it. Around it I built a prompt management platform that runs 500K+ prompts a day across Google, Claude and Microsoft PowerApps with versioning and audits, an automated tele-verification step with outbound voice agents that keeps only the 2% of leads with high intent, and ETL pipelines that consolidated 600M+ legacy records from 10+ years.",
+      "changes": [
+        {
+          "kind": "led",
+          "text": "Led a 7-member team on the sales execution engine"
+        },
+        {
+          "kind": "added",
+          "text": "20K+ curated, high-intent leads per project, 10+ projects a month"
+        },
+        {
+          "kind": "added",
+          "text": "Prompt platform: 500K+ prompts a day, versioned and audited"
+        },
+        {
+          "kind": "steadier",
+          "text": "600M+ legacy records from 10+ years cleaned and consolidated"
+        }
+      ],
+      "metric": {
+        "value": "20K+",
+        "label": "high-intent leads per project, 10+ projects a month"
+      },
+      "caseStudies": [
+        "sales-engine"
+      ],
+      "projects": [],
+      "links": []
+    },
+    {
       "id": "graduate",
       "year": "2025",
       "when": "2025",
       "title": "Graduated",
       "place": "DA-IICT",
       "summary": "B.Tech in Information & Technology, first class with distinction.",
-      "story": "Graduated with a B.Tech in Information & Technology, first class with distinction. My final-year project was an internship at Infoanalytica, after two internships: RITAAwards and GeoPanap in 2023, and the error-resolving system in 2024.",
+      "story": "Graduated with a B.Tech in Information & Technology, first class with distinction, after internships on RITAAwards and GeoPanap in 2023 and the error-resolving system in 2024. My final-year internship was at InfoAnalytica, where I still work.",
       "changes": [
         {
           "kind": "added",
@@ -135,7 +171,7 @@
         },
         {
           "kind": "added",
-          "text": "Final-year internship at Infoanalytica"
+          "text": "Final-year internship at InfoAnalytica"
         }
       ],
       "metric": null,

@@ -1,6 +1,38 @@
 {
   "projects": [
     {
+      "slug": "sales-engine",
+      "kind": "work",
+      "company": "InfoAnalytica Consulting",
+      "color": "main",
+      "team": "I led a 7-member team and designed the core workflows.",
+      "title": "Sales execution engine",
+      "year": "2025",
+      "summary": "Generates 20K+ curated, high-intent leads per project across 10+ projects a month, with AI prompts, voice-agent verification and 600M+ cleaned records behind it.",
+      "stack": [
+        "FastAPI",
+        "PostgreSQL",
+        "Next.js",
+        "Kubernetes",
+        "Docker",
+        "Voice agents"
+      ],
+      "problem": "InfoAnalytica runs 10+ sales projects a month, and each needs a large supply of leads worth a salesperson's time. The raw material was more than 600 million records gathered over 10+ years, inconsistent and hard to rely on, and most raw leads aren't ready to buy.",
+      "approach": [
+        "Architected the sales execution engine and led a 7-member team building it, designing the core workflows that produce curated leads for each project.",
+        "Designed and built a prompt management platform that runs 500K+ prompts a day across Google, Claude and Microsoft PowerApps, with versioned prompts and an audit trail that makes each run reproducible.",
+        "Designed and integrated an automated tele-verification step with outbound voice agents, which narrows the raw lead pool to the 2% with high intent before it reaches sales.",
+        "Built ETL pipelines that clean, transform and consolidate 600M+ legacy records spanning 10+ years, so analytics and lead generation work from consistent data."
+      ],
+      "resume": [
+        "Architected a sales engine, leading a team of 7: 20K+ high-intent leads/project, 10+ projects/month.",
+        "Built a prompt platform: 500K+ prompts/day on Google, Claude and PowerApps, versioned and audited.",
+        "Integrated outbound voice-agent tele-verification, filtering raw leads to a 2% high-intent segment for sales.",
+        "Built ETL pipelines that consolidated 600M+ legacy records from 10+ years for reliable analytics."
+      ],
+      "outcome": "20K+ curated, high-intent leads per project across 10+ projects every month, 500K+ prompts a day run with versioning and audits, and 600M+ legacy records consolidated into consistent data."
+    },
+    {
       "slug": "ers",
       "kind": "work",
       "company": "Improwised Technology",
@@ -68,9 +100,9 @@
         "Put a message queue between alert intake and analysis, so bursts of alerts were never dropped."
       ],
       "resume": [
-        "Built an LLM system for Kubernetes alerts: groups related alerts, finds root causes with RAG over past incidents and cheat sheets, fixes safe errors through allow-listed connectors, and escalates risky ones to DevOps on Slack.",
-        "Moved from Mistral to Llama, then a fine-tuned, quantized Llama 3 8B in-house to beat cloud rate limits and RAG token costs.",
-        "On about 3,000 failing test environments: 34% faster than DevOps engineers, and 70% higher on a combined reliability score of about 10 KPIs."
+        "Built an LLM system for Kubernetes alerts: groups them, finds root causes with RAG, fixes safe errors via allow-listed connectors and escalates risky ones to DevOps on Slack.",
+        "Moved from Mistral to a fine-tuned, quantized Llama 3 8B in-house, avoiding rate limits and token costs.",
+        "On ~3,000 failing test environments: 34% faster than DevOps engineers, 70% higher on ~10 reliability KPIs."
       ],
       "outcome": "Measured on a test suite of about 3,000 failing sandbox environments, each with an exhaustive list of valid solutions, and compared with DevOps engineers: ERS was 34% faster from incident to a fix, or to a clear report for a human, and 70% more reliable on a combined score of about 10 KPIs, including sorting accuracy, root-cause identification, fix accuracy, speed, accuracy of findings on escalation, and the share of errors solved without a human. Each stage was scored right or wrong against the valid solutions, and the stage results were combined into the final score."
     },
@@ -81,7 +113,7 @@
       "color": "main",
       "title": "RITAAwards registration",
       "year": "2023",
-      "summary": "A secure registration and verification platform for an awards programme, used by 1,000+ people.",
+      "summary": "A secure registration platform for an awards programme, used by 1,000+ people.",
       "stack": [
         "ToolJet",
         "PostgreSQL",
@@ -141,7 +173,7 @@
       "color": "main",
       "title": "GeoPanap",
       "year": "2023",
-      "summary": "A land-lease and environmental-compliance platform for a semi-government agency in the mining sector.",
+      "summary": "A land-lease and environmental-compliance platform for a semi-government mining agency.",
       "stack": [
         "ToolJet",
         "PostgreSQL",
