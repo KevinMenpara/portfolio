@@ -165,7 +165,9 @@
       ],
       "metric": null,
       "caseStudies": [],
-      "projects": [],
+      "projects": [
+        "ocos"
+      ],
       "links": [
         {
           "label": "Open OCOS",

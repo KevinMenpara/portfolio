@@ -189,6 +189,71 @@
       "outcome": "The agency's team migrated decades of historical records into the platform and still uses it. It replaced their government document forms and xlsx files, so leases and compliance records live in one place, with expiry dates tracked instead of chased."
     },
     {
+      "slug": "ocos",
+      "kind": "personal",
+      "color": "rose",
+      "title": "Operational Cognition OS (OCOS)",
+      "short": "OCOS",
+      "year": "2026",
+      "summary": "Turns plain-English process descriptions into running workflows, and flags where a request gets dropped.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "React",
+        "TypeScript"
+      ],
+      "image": "ocos",
+      "live": "https://ocos.kevinmenpara.com/",
+      "diagram": {
+        "title": "How OCOS works",
+        "steps": [
+          {
+            "name": "Plain-English request",
+            "detail": "An operator describes how a process should run, edits it on a visual canvas, or starts from one of 8 templates."
+          },
+          {
+            "name": "AI translation",
+            "detail": "A language model drafts the process using the organization's real groups and connected tools, and repairs its draft when checks fail."
+          },
+          {
+            "name": "Workflow document",
+            "detail": "The draft is saved as a versioned JSON document, the single source of truth for the process."
+          },
+          {
+            "name": "Check and publish",
+            "detail": "Schema and graph-rule checks and permission checks run; publishing creates a revision that can't be changed, recorded in the audit log."
+          },
+          {
+            "name": "Run each case",
+            "detail": "Tasks and sign-offs reach people's inboxes, Slack or email, with deadlines, escalation and retries."
+          },
+          {
+            "name": "Dependency map",
+            "detail": "Published processes are copied one way into a graph that shows dependencies and single points of failure."
+          },
+          {
+            "name": "Estimates and suggestions",
+            "detail": "Rule-based estimates of duration and overload lead to suggested changes; AI summaries are kept only if every number in them is backed by data."
+          },
+          {
+            "name": "Is it working?",
+            "detail": "Finished cases become before-and-after measures for each revision: time per case, goals kept, people versus AI agents, and cost."
+          }
+        ]
+      },
+      "problem": "Teams can say in plain words how their work should run, but turning that into processes that actually run, with owners, deadlines and sign-offs, usually takes engineers or consultants. And when a customer request passes between several people, tools and AI agents, it gets summarized at each hand-off: parts of what was asked for get lost, and nobody can say where.",
+      "approach": [
+        "A solo project. I wrote the specification (an IEEE-style statement of work with 29 recorded architecture decisions) and directed Claude Code, an AI coding agent, which wrote most of the code.",
+        "A JSON workflow document is the single source of truth; the graph used for maps and analysis is rebuilt from it one way and never edited directly, so there is one place to validate and version.",
+        "Each case keeps its original goals attached as it moves between people, tools and AI agents, and OCOS flags the step where part of a request was dropped.",
+        "All AI calls go through one internal interface, so the model vendor can be swapped without touching the rest, and every call is metered and traced.",
+        "Every record carries an organization ID and the acting person's ID, PostgreSQL row-level security keeps organizations' data apart, and permissions are checked at four levels: organization, workspace, process and step.",
+        "People keep the approvals: AI agents can do tasks but never sign off, and every change to a process, permission or connection is written to an append-only audit log."
+      ],
+      "outcome": "All eight parts of the design have a first version, with 384 back-end and 47 front-end tests in CI, and the app is live on Render with sign-in through Google, Microsoft or Okta. It's early: the Slack, Gmail, Jira and Zendesk connections are tested against recorded responses rather than live accounts, scenario estimates are rule-based for now, and there are no pilot results yet."
+    },
+    {
       "slug": "srs",
       "kind": "personal",
       "color": "blue",
@@ -258,7 +323,7 @@
       "color": "violet",
       "title": "Git & GitHub Path",
       "year": "2025",
-      "summary": "A free, step-by-step guide to Git and GitHub: 48 topics in 16 phases plus a command cheat sheet, from first commit to internals.",
+      "summary": "A free Git and GitHub guide: 48 topics and a command cheat sheet.",
       "stack": [
         "Next.js",
         "React",
@@ -283,7 +348,7 @@
       "color": "amber",
       "title": "PayMe",
       "year": "2024",
-      "summary": "Django sign-up and login with email two-factor verification and PDF receipts, later hardened in a full security review.",
+      "summary": "Django two-factor login, PDF receipts and payments from a balance.",
       "stack": [
         "Python",
         "Django",
