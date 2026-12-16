@@ -1,6 +1,38 @@
 {
   "projects": [
     {
+      "slug": "sales-engine",
+      "kind": "work",
+      "company": "InfoAnalytica Consulting",
+      "color": "main",
+      "team": "I lead a 7-member team and designed the engine's core workflows.",
+      "title": "Sales execution engine",
+      "year": "2025",
+      "summary": "An agentic platform, operated by an AI agent and validated by a human, that turns a client statement of work into 20K+ curated, high-intent leads per project.",
+      "stack": [
+        "FastAPI",
+        "PostgreSQL",
+        "Next.js",
+        "Kubernetes",
+        "Docker"
+      ],
+      "problem": "The legacy data was outdated, so fresh data had to be enriched onto it before it could support new projects. Volume alone was not useful: the lead pool had to be funnelled down with intelligent data so that sales development representatives (SDRs) spent their effort on the right prospects, and no existing data source provided data this focused. The platform also had to let any user run a project from the statement of work (SOW) alone, without knowing which data sources or data points it needed.",
+      "approach": [
+        "Architected the sales execution engine and designed its core workflows.",
+        "Designed it as an agentic platform, not a workflow builder: an AI agent operates it from the client SOW, drawing on a knowledge base curated over a decade, and a human validates its decisions.",
+        "Built a prompt management platform processing 500K+ prompts daily across Google, Claude and Microsoft PowerApps, with versioned prompts and reproducible execution auditing.",
+        "Integrated automated tele-verification through outbound voice agents to filter the raw lead pool before sales execution.",
+        "Engineered ETL pipelines to cleanse, transform and consolidate 600M+ legacy records spanning 10+ years."
+      ],
+      "resume": [
+        "Architected an agent-operated, human-validated sales execution engine leading a 7-member team, delivering 20K+ high-intent leads per project across 10+ projects monthly.",
+        "Built a prompt management platform with versioning and audit trails, running 500K+ prompts daily.",
+        "Integrated voice-agent tele-verification, filtering the raw lead pool to a 2% high-intent segment.",
+        "Engineered ETL pipelines to cleanse and consolidate 600M+ legacy records spanning 10+ years."
+      ],
+      "outcome": "Each project's lead set is the 2% high-intent segment of its raw lead pool, delivered across 10+ projects a month, and any user can run a project from the SOW alone."
+    },
+    {
       "slug": "ers",
       "kind": "work",
       "company": "Improwised Technology",
@@ -68,9 +100,9 @@
         "Put a message queue between alert intake and analysis, so bursts of alerts were never dropped."
       ],
       "resume": [
-        "Built an LLM system for Kubernetes alerts: groups related alerts, finds root causes with RAG over past incidents and cheat sheets, fixes safe errors through allow-listed connectors, and escalates risky ones to DevOps on Slack.",
-        "Moved from Mistral to Llama, then a fine-tuned, quantized Llama 3 8B in-house to beat cloud rate limits and RAG token costs.",
-        "On about 3,000 failing test environments: 34% faster than DevOps engineers, and 70% higher on a combined reliability score of about 10 KPIs."
+        "Built an LLM system for Kubernetes alerts that correlates related alerts, performs RAG-based root-cause analysis, remediates safe errors via allow-listed connectors and escalates risky ones to DevOps.",
+        "Migrated to a fine-tuned, quantized in-house Llama 3 8B, eliminating API rate limits and token costs.",
+        "Benchmark (~3,000 environments): 34% faster than DevOps engineers, 70% higher on ~10 reliability KPIs."
       ],
       "outcome": "Measured on a test suite of about 3,000 failing sandbox environments, each with an exhaustive list of valid solutions, and compared with DevOps engineers: ERS was 34% faster from incident to a fix, or to a clear report for a human, and 70% more reliable on a combined score of about 10 KPIs, including sorting accuracy, root-cause identification, fix accuracy, speed, accuracy of findings on escalation, and the share of errors solved without a human. Each stage was scored right or wrong against the valid solutions, and the stage results were combined into the final score."
     },
@@ -81,7 +113,7 @@
       "color": "main",
       "title": "RITAAwards registration",
       "year": "2023",
-      "summary": "A secure registration and verification platform for an awards programme, used by 1,000+ people.",
+      "summary": "A secure registration platform for an awards programme, used by 1,000+ people.",
       "stack": [
         "ToolJet",
         "PostgreSQL",
@@ -141,7 +173,7 @@
       "color": "main",
       "title": "GeoPanap",
       "year": "2023",
-      "summary": "A land-lease and environmental-compliance platform for a semi-government agency in the mining sector.",
+      "summary": "A land-lease and environmental-compliance platform for a semi-government mining agency.",
       "stack": [
         "ToolJet",
         "PostgreSQL",
