@@ -20,7 +20,7 @@
       "problem": "Legacy B2B data accumulated over more than a decade had decayed and needed continuous enrichment before it could support new campaigns. Raw volume did not translate into sales capacity: the lead pool had to be narrowed with intent and fit signals so that SDR effort was concentrated on qualified prospects, a level of precision no single commercial data source provided. Project setup also depended on specialists who knew which data sources and data points each engagement required.",
       "approach": [
         "Architected the sales execution engine and led a 7-member team, designing the core workflows that produce curated lead sets for each project.",
-        "Designed an agentic workflow that converts a client statement of work (SOW) into a data plan: AI agents recommend data sources and data points from a knowledge base curated over a decade, so projects can be configured without specialist data expertise.",
+        "Designed it as an agentic platform rather than a workflow builder: an AI agent works from the client statement of work (SOW), selects and runs whichever of the platform's workflows fit the task, and recommends data sources and data points from a knowledge base curated over a decade, with a human validating its decisions.",
         "Built a prompt management platform executing 500K+ prompts daily across Google, Claude and Microsoft PowerApps, with prompt versioning and execution audit trails for reproducible runs.",
         "Integrated automated tele-verification through outbound voice agents, reducing the raw lead pool to a 2% high-intent segment before sales handoff.",
         "Engineered ETL pipelines to cleanse, transform and consolidate 600M+ legacy records spanning 10+ years, improving data consistency and reliability for downstream analytics."
@@ -31,7 +31,7 @@
         "Integrated voice-agent tele-verification, isolating a 2% high-intent segment for sales handoff.",
         "Engineered ETL pipelines consolidating 600M+ legacy records spanning 10+ years."
       ],
-      "outcome": "20K+ curated, high-intent leads per project across 10+ projects monthly; 500K+ prompts executed daily with versioning and audit trails; 600M+ legacy records consolidated into a consistent data foundation; and projects configured directly from the client SOW."
+      "outcome": "20K+ curated, high-intent leads per project across 10+ projects monthly; 500K+ prompts executed daily with versioning and audit trails; 600M+ legacy records consolidated into a consistent data foundation; and projects run by an agent from the client SOW, with human validation, instead of depending on data specialists."
     },
     {
       "slug": "ers",

@@ -127,7 +127,7 @@
       "title": "Software engineer",
       "place": "InfoAnalytica Consulting, Ahmedabad",
       "summary": "Architected an agentic sales execution engine and led a 7-member team, delivering 20K+ high-intent leads per project across 10+ projects monthly.",
-      "story": "Joined InfoAnalytica as a final-year intern and continued as a software engineer. I architected the company's sales execution engine and lead the 7-member team building it. The platform is agentic: projects are configured directly from a client SOW, with AI recommending data sources and data points from a knowledge base curated over a decade. Supporting systems include a prompt management platform executing 500K+ prompts daily across Google, Claude and Microsoft PowerApps with versioning and audit trails; automated tele-verification through outbound voice agents that isolates a 2% high-intent segment; and ETL pipelines that consolidated 600M+ legacy records spanning 10+ years.",
+      "story": "Joined InfoAnalytica as a final-year intern and continued as a software engineer. I architected the company's sales execution engine and lead the 7-member team building it. It is an agentic platform, not a workflow builder: an AI agent works from the client SOW, selects the workflows that fit the task and recommends data sources and data points from a knowledge base curated over a decade, with a human validating its decisions. Supporting systems include a prompt management platform executing 500K+ prompts daily across Google, Claude and Microsoft PowerApps with versioning and audit trails; automated tele-verification through outbound voice agents that isolates a 2% high-intent segment; and ETL pipelines that consolidated 600M+ legacy records spanning 10+ years.",
       "changes": [
         {
           "kind": "led",
@@ -139,7 +139,7 @@
         },
         {
           "kind": "added",
-          "text": "Agentic project setup from the client SOW"
+          "text": "Agent-operated, human-validated: workflows selected from the client SOW"
         },
         {
           "kind": "added",
