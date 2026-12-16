@@ -126,24 +126,24 @@
       "when": "Jan 2025 – Present",
       "title": "Software engineer",
       "place": "InfoAnalytica Consulting, Ahmedabad",
-      "summary": "Architected an agentic sales execution engine and led a 7-member team, delivering 20K+ high-intent leads per project across 10+ projects monthly.",
-      "story": "Joined InfoAnalytica as a final-year intern and continued as a software engineer. I architected the company's sales execution engine and lead the 7-member team building it. It is an agentic platform, not a workflow builder: an AI agent works from the client SOW, selects the workflows that fit the task and recommends data sources and data points from a knowledge base curated over a decade, with a human validating its decisions. Supporting systems include a prompt management platform executing 500K+ prompts daily across Google, Claude and Microsoft PowerApps with versioning and audit trails; automated tele-verification through outbound voice agents that isolates a 2% high-intent segment; and ETL pipelines that consolidated 600M+ legacy records spanning 10+ years.",
+      "summary": "Architected an agentic sales execution engine that delivers curated, high-intent lead sets for 10+ projects monthly from the client SOW.",
+      "story": "Joined InfoAnalytica as a final-year intern and continued as a software engineer. I architected the company's sales execution engine and lead the team building it: an agentic platform, operated by an AI agent from the client SOW and validated by a human, that enriches outdated data and narrows it to the prospects SDRs should focus on.",
       "changes": [
         {
           "kind": "led",
-          "text": "Led a 7-member team building the sales execution engine"
+          "text": "Leading the 7-member team building the sales execution engine"
         },
         {
           "kind": "added",
-          "text": "20K+ curated, high-intent leads per project, 10+ projects monthly"
-        },
-        {
-          "kind": "added",
-          "text": "Agent-operated, human-validated: workflows selected from the client SOW"
+          "text": "Agent-operated, human-validated: projects run from the client SOW"
         },
         {
           "kind": "added",
           "text": "Prompt platform: 500K+ prompts daily, versioned and audited"
+        },
+        {
+          "kind": "added",
+          "text": "Voice-agent tele-verification filtering the raw lead pool"
         },
         {
           "kind": "steadier",
@@ -152,7 +152,7 @@
       ],
       "metric": {
         "value": "20K+",
-        "label": "high-intent leads per project, 10+ projects monthly"
+        "label": "leads per project, the 2% high-intent segment"
       },
       "caseStudies": [
         "sales-engine"

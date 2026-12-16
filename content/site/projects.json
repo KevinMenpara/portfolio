@@ -5,33 +5,32 @@
       "kind": "work",
       "company": "InfoAnalytica Consulting",
       "color": "main",
-      "team": "I led a 7-member team and designed the core workflows.",
+      "team": "I lead a 7-member team and designed the engine's core workflows.",
       "title": "Sales execution engine",
       "year": "2025",
-      "summary": "An agentic lead-intelligence platform that delivers 20K+ curated, high-intent leads per project across 10+ projects monthly.",
+      "summary": "An agentic platform, operated by an AI agent and validated by a human, that turns a client statement of work into 20K+ curated, high-intent leads per project.",
       "stack": [
         "FastAPI",
         "PostgreSQL",
         "Next.js",
         "Kubernetes",
-        "Docker",
-        "Voice agents"
+        "Docker"
       ],
-      "problem": "Legacy B2B data accumulated over more than a decade had decayed and needed continuous enrichment before it could support new campaigns. Raw volume did not translate into sales capacity: the lead pool had to be narrowed with intent and fit signals so that SDR effort was concentrated on qualified prospects, a level of precision no single commercial data source provided. Project setup also depended on specialists who knew which data sources and data points each engagement required.",
+      "problem": "The legacy data was outdated, so fresh data had to be enriched onto it before it could support new projects. Volume alone was not useful: the lead pool had to be funnelled down with intelligent data so that sales development representatives (SDRs) spent their effort on the right prospects, and no existing data source provided data this focused. The platform also had to let any user run a project from the statement of work (SOW) alone, without knowing which data sources or data points it needed.",
       "approach": [
-        "Architected the sales execution engine and led a 7-member team, designing the core workflows that produce curated lead sets for each project.",
-        "Designed it as an agentic platform rather than a workflow builder: an AI agent works from the client statement of work (SOW), selects and runs whichever of the platform's workflows fit the task, and recommends data sources and data points from a knowledge base curated over a decade, with a human validating its decisions.",
-        "Built a prompt management platform executing 500K+ prompts daily across Google, Claude and Microsoft PowerApps, with prompt versioning and execution audit trails for reproducible runs.",
-        "Integrated automated tele-verification through outbound voice agents, reducing the raw lead pool to a 2% high-intent segment before sales handoff.",
-        "Engineered ETL pipelines to cleanse, transform and consolidate 600M+ legacy records spanning 10+ years, improving data consistency and reliability for downstream analytics."
+        "Architected the sales execution engine and designed its core workflows.",
+        "Designed it as an agentic platform, not a workflow builder: an AI agent operates it from the client SOW, drawing on a knowledge base curated over a decade, and a human validates its decisions.",
+        "Built a prompt management platform processing 500K+ prompts daily across Google, Claude and Microsoft PowerApps, with versioned prompts and reproducible execution auditing.",
+        "Integrated automated tele-verification through outbound voice agents to filter the raw lead pool before sales execution.",
+        "Engineered ETL pipelines to cleanse, transform and consolidate 600M+ legacy records spanning 10+ years."
       ],
       "resume": [
-        "Architected an agentic sales execution engine and led a 7-member team, delivering 20K+ curated, high-intent leads per project across 10+ projects monthly.",
-        "Built a prompt management platform running 500K+ prompts daily on Google, Claude and PowerApps.",
-        "Integrated voice-agent tele-verification, isolating a 2% high-intent segment for sales handoff.",
-        "Engineered ETL pipelines consolidating 600M+ legacy records spanning 10+ years."
+        "Architected an agent-operated, human-validated sales execution engine leading a 7-member team, delivering 20K+ high-intent leads per project across 10+ projects monthly.",
+        "Built a prompt management platform with versioning and audit trails, running 500K+ prompts daily.",
+        "Integrated voice-agent tele-verification, filtering the raw lead pool to a 2% high-intent segment.",
+        "Engineered ETL pipelines to cleanse and consolidate 600M+ legacy records spanning 10+ years."
       ],
-      "outcome": "20K+ curated, high-intent leads per project across 10+ projects monthly; 500K+ prompts executed daily with versioning and audit trails; 600M+ legacy records consolidated into a consistent data foundation; and projects run by an agent from the client SOW, with human validation, instead of depending on data specialists."
+      "outcome": "Each project's lead set is the 2% high-intent segment of its raw lead pool, delivered across 10+ projects a month, and any user can run a project from the SOW alone."
     },
     {
       "slug": "ers",
