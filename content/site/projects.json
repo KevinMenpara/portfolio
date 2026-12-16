@@ -17,9 +17,10 @@
         "Docker",
         "Voice agents"
       ],
-      "problem": "InfoAnalytica is a B2B sales execution and lead generation firm: it runs outbound sales for mid-market and enterprise companies, from account research to sales development outreach. It runs 10+ client projects a month, and each needs thousands of leads worth a salesperson's time. The data to find them was 600M+ records gathered over 10+ years, inconsistent and hard to rely on, and most raw leads aren't ready to buy.",
+      "problem": "Each sales project needs a focused list of the right people to contact. The data built up over 10+ years was largely outdated, so it had to be enriched with fresh data rather than reused. Volume alone didn't help either: the pool had to be funnelled down with intelligent data, so SDRs spend their effort only on prospects worth a call, and no existing data source provides data that focused. And building each list took someone who knew which data sources and data points to use.",
       "approach": [
         "Architected the sales execution engine and led a 7-member team building it, designing the core workflows that produce curated leads for each project.",
+        "Made the platform agentic: anyone can start a project from its statement of work, without knowing the data sources or data points, and the AI suggests what to use, drawing on a knowledge base curated over a decade.",
         "Designed and built a prompt management platform that runs 500K+ prompts a day across Google, Claude and Microsoft PowerApps, with versioned prompts and an audit trail that makes each run reproducible.",
         "Designed and integrated an automated tele-verification step with outbound voice agents, which narrows the raw lead pool to the 2% with high intent before it reaches sales.",
         "Built ETL pipelines that clean, transform and consolidate 600M+ legacy records spanning 10+ years, so analytics and lead generation work from consistent data."
