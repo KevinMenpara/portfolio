@@ -43,9 +43,11 @@ export default function Resume() {
             </a>
           )}
           <PrintButton />
-          <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="px-2 text-muted underline decoration-rule underline-offset-4 hover:text-ink">
-            Google Drive version
-          </a>
+          {profile.resumeUrl && (
+            <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="px-2 text-muted underline decoration-rule underline-offset-4 hover:text-ink">
+              Google Drive version
+            </a>
+          )}
         </div>
 
         <header className="mt-12 border-b-2 border-ink pb-8 print:mt-0 print:pb-3">
